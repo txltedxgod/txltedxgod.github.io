@@ -1,10 +1,10 @@
 # Portfolio
 
-Multilingual (English / Українська / Русский) single-file portfolio website.
+Multilingual (English / Українська) single-file portfolio website.
 The site lives in [`docs/index.html`](docs/index.html) so it can be served by GitHub Pages.
 
 ## Features
-- 🌍 3 languages with an instant switcher (remembers your choice)
+- 🌍 2 languages with an instant switcher (remembers your choice)
 - 🌗 Automatic light / dark theme
 - 📱 Fully responsive
 - ⚡ Zero dependencies — one HTML file
@@ -28,5 +28,4 @@ The site lives in [`docs/index.html`](docs/index.html) so it can be served by Gi
 ```
 
 ## Editing
-All text lives in the `dict` object inside `docs/index.html` (`en`, `uk`, `ru`).
-Edit those values to update every language at once.
+Keep both HTML files in sync. Update English and Ukrainian in the `copy`, `projects` and `labels` data and the localized interface strings.

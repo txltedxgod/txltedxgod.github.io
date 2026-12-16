@@ -62,7 +62,8 @@ test('inline JavaScript parses cleanly and i18n dictionaries share matching keys
   const box = {};
   vm.runInNewContext(`result = (${dictMatch[1]});`, box);
   const enKeys = Object.keys(box.result.en).sort();
-  assert.deepEqual(Object.keys(box.result.ru).sort(), enKeys);
+  assert.deepEqual(Object.keys(box.result).sort(), ['en', 'uk']);
+  assert.deepEqual([...docsHtml.matchAll(/data-lang="([^"]+)"/g)].map(m => m[1]), ['en', 'uk']);
   const ukKeys = Object.keys(box.result.uk).sort();
   assert.deepEqual(ukKeys, enKeys, 'English and Ukrainian i18n keys should match');
 });

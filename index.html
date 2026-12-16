@@ -192,7 +192,6 @@ footer{background:#f0f0f0;border-top:1px solid var(--line);padding-block:clamp(2
 <div id="language-list" inert>
 <button type="button" data-lang="en" lang="en">English</button>
 <button type="button" data-lang="uk" lang="uk">Українська</button>
-<button type="button" data-lang="ru" lang="ru">Русский</button>
 </div>
 </div>
 </nav>
@@ -221,17 +220,16 @@ footer{background:#f0f0f0;border-top:1px solid var(--line);padding-block:clamp(2
 const copy = {
  en: {skip:"Skip to content",nav:"Main navigation",work:"Projects",contact:"Contact",role:"Software & systems engineer",headlineFirst:"Software",headlineLast:"in motion.",intro:"I build backend infrastructure, AI retrieval systems and apps for Telegram.",see:"Explore projects",diagram:"Architecture preview",modes:"Choose an architecture",previous:"Previous card",next:"Next card",details:"View project",selected:"Selected projects",workIntro:"Open a project to see what it does and how it works.",all:"All repositories",contactTitle:"Get in touch",contactIntro:"For questions about my work and open-source projects.",repository:"View source",backend:"Infrastructure",ai:"Applied AI",apps:"Telegram"},
  uk: {skip:"До основного вмісту",nav:"Головна навігація",work:"Проєкти",contact:"Контакти",role:"Розробник і системний інженер",headlineFirst:"Системи",headlineLast:"в русі.",intro:"Розробляю серверну інфраструктуру, пошукові AI-системи та застосунки для Telegram.",see:"Дивитися проєкти",diagram:"Схема архітектури",modes:"Вибір архітектури",previous:"Попередня картка",next:"Наступна картка",details:"До проєкту",selected:"Вибрані проєкти",workIntro:"Відкрий проєкт, щоб дізнатися, що він робить і як працює.",all:"Усі репозиторії",contactTitle:"На зв’язку",contactIntro:"Для запитань про мою роботу й відкриті проєкти.",repository:"Відкрити код",backend:"Інфраструктура",ai:"Прикладний AI",apps:"Telegram"},
- ru: {skip:"К основному содержимому",nav:"Основная навигация",work:"Проекты",contact:"Контакты",role:"Разработчик и системный инженер",headlineFirst:"Системы",headlineLast:"в движении.",intro:"Разрабатываю серверную инфраструктуру, поисковые AI-системы и приложения для Telegram.",see:"Смотреть проекты",diagram:"Схема архитектуры",modes:"Выбор архитектуры",previous:"Предыдущая карточка",next:"Следующая карточка",details:"К проекту",selected:"Избранные проекты",workIntro:"Открой проект, чтобы узнать, что он делает и как устроен.",all:"Все репозитории",contactTitle:"На связи",contactIntro:"Для вопросов о моей работе и проектах с открытым кодом.",repository:"Открыть код",backend:"Инфраструктура",ai:"Прикладной AI",apps:"Telegram"}
 };
 const projects = [
- ["zenith-gateway","backend",["Rust","Tokio","JWT"],["An API gateway with traffic controls","Routes requests asynchronously and applies rate limits and role-based JWT policies before forwarding traffic."],["API-шлюз із керуванням трафіком","Асинхронно маршрутизує запити, застосовує ліміти й перевіряє ролі в JWT перед передаванням трафіку."],["API-шлюз с управлением трафиком","Асинхронно маршрутизирует запросы, применяет лимиты и проверяет роли в JWT перед передачей трафика."]],
- ["rag-fusion-engine","ai",["Python","Docker","RRF"],["Retrieval for RAG applications","Expands a query, combines search rankings with Reciprocal Rank Fusion, and reranks candidates with a cross-encoder."],["Пошук для RAG-застосунків","Розширює запит, об’єднує результати методом RRF і повторно оцінює кандидатів за допомогою cross-encoder."],["Поиск для RAG-приложений","Расширяет запрос, объединяет результаты методом RRF и повторно оценивает кандидатов с помощью cross-encoder."]],
- ["turbokv","backend",["C++","TCP","WAL"],["An in-memory key-value store","Serves requests over TCP, expires keys with TTL, and records writes in a log for recovery."],["Сховище ключів і значень у пам’яті","Приймає запити через TCP, видаляє застарілі ключі за TTL і веде журнал для відновлення."],["Хранилище ключей и значений в памяти","Принимает запросы по TCP, удаляет просроченные ключи по TTL и ведёт журнал для восстановления."]],
- ["nexus-mq","backend",["Go","gRPC","Consumer groups"],["An event streaming broker","Stores messages in a commit log and distributes consumption across groups. A dashboard shows live broker activity."],["Брокер потоків подій","Зберігає повідомлення в журналі й розподіляє обробку між групами споживачів. Панель показує поточну активність."],["Брокер потоков событий","Хранит сообщения в журнале и распределяет обработку между группами потребителей. На панели видна текущая активность."]],
- ["llm-eval-guard","ai",["Python","LLM evaluation","PII"],["Checks for LLM inputs and outputs","Evaluates responses for hallucinations, detects prompt injection and masks personally identifiable information."],["Перевірки входів і відповідей LLM","Перевіряє відповіді на галюцинації, виявляє ін’єкції промптів і маскує персональні дані."],["Проверки входов и ответов LLM","Проверяет ответы на галлюцинации, обнаруживает промпт-инъекции и маскирует персональные данные."]],
- ["gocache-proxy","backend",["Go","LRU","Prometheus"],["An HTTP caching reverse proxy","Keeps cached responses in memory with LRU eviction and exposes metrics for Prometheus."],["Зворотний HTTP-проксі з кешем","Зберігає відповіді в пам’яті, витісняє записи за LRU й надає метрики Prometheus."],["Обратный HTTP-прокси с кешем","Хранит ответы в памяти, вытесняет записи по LRU и предоставляет метрики Prometheus."]],
- ["polyagent-core","ai",["DAG","Vector memory","Sandbox"],["A framework for agent workflows","Runs dependency graphs across agents and provides vector memory, sandboxed tools, and a workflow studio."],["Фреймворк для сценаріїв з агентами","Запускає графи залежностей між агентами, підтримує векторну пам’ять, ізоляцію інструментів і редактор сценаріїв."],["Фреймворк для сценариев с агентами","Запускает графы зависимостей между агентами, поддерживает векторную память, изоляцию инструментов и редактор сценариев."]],
- ["tma-portfolio-suite","apps",["Telegram Mini Apps","WebApp SDK"],["Seven apps inside Telegram","A shared suite spans weather, quizzes, meditation, language practice, real estate and two crypto-focused tools."],["Сім застосунків у Telegram","У наборі є погода, вікторини, медитація, мовна практика, нерухомість і два інструменти для криптовалют."],["Семь приложений в Telegram","В наборе есть погода, викторины, медитация, языковая практика, недвижимость и два инструмента для криптовалют."]]
+ ["zenith-gateway","backend",["Rust","Tokio","JWT"],["An API gateway with traffic controls","Routes requests asynchronously and applies rate limits and role-based JWT policies before forwarding traffic."],["API-шлюз із керуванням трафіком","Асинхронно маршрутизує запити, застосовує ліміти й перевіряє ролі в JWT перед передаванням трафіку."]],
+ ["rag-fusion-engine","ai",["Python","Docker","RRF"],["Retrieval for RAG applications","Expands a query, combines search rankings with Reciprocal Rank Fusion, and reranks candidates with a cross-encoder."],["Пошук для RAG-застосунків","Розширює запит, об’єднує результати методом RRF і повторно оцінює кандидатів за допомогою cross-encoder."]],
+ ["turbokv","backend",["C++","TCP","WAL"],["An in-memory key-value store","Serves requests over TCP, expires keys with TTL, and records writes in a log for recovery."],["Сховище ключів і значень у пам’яті","Приймає запити через TCP, видаляє застарілі ключі за TTL і веде журнал для відновлення."]],
+ ["nexus-mq","backend",["Go","gRPC","Consumer groups"],["An event streaming broker","Stores messages in a commit log and distributes consumption across groups. A dashboard shows live broker activity."],["Брокер потоків подій","Зберігає повідомлення в журналі й розподіляє обробку між групами споживачів. Панель показує поточну активність."]],
+ ["llm-eval-guard","ai",["Python","LLM evaluation","PII"],["Checks for LLM inputs and outputs","Evaluates responses for hallucinations, detects prompt injection and masks personally identifiable information."],["Перевірки входів і відповідей LLM","Перевіряє відповіді на галюцинації, виявляє ін’єкції промптів і маскує персональні дані."]],
+ ["gocache-proxy","backend",["Go","LRU","Prometheus"],["An HTTP caching reverse proxy","Keeps cached responses in memory with LRU eviction and exposes metrics for Prometheus."],["Зворотний HTTP-проксі з кешем","Зберігає відповіді в пам’яті, витісняє записи за LRU й надає метрики Prometheus."]],
+ ["polyagent-core","ai",["DAG","Vector memory","Sandbox"],["A framework for agent workflows","Runs dependency graphs across agents and provides vector memory, sandboxed tools, and a workflow studio."],["Фреймворк для сценаріїв з агентами","Запускає графи залежностей між агентами, підтримує векторну пам’ять, ізоляцію інструментів і редактор сценаріїв."]],
+ ["tma-portfolio-suite","apps",["Telegram Mini Apps","WebApp SDK"],["Seven apps inside Telegram","A shared suite spans weather, quizzes, meditation, language practice, real estate and two crypto-focused tools."],["Сім застосунків у Telegram","У наборі є погода, вікторини, медитація, мовна практика, нерухомість і два інструменти для криптовалют."]]
 ];
 const visual = document.querySelector(".visual");
 const preference = matchMedia("(prefers-reduced-motion: reduce)");
@@ -250,7 +248,6 @@ const examples=[
 ];
 const labels={
  en:["Project demo","Search","Fusion","Rerank","Rate limit","Upstream"],
- ru:["Как работает проект","Поиск","Объединение","Ранжирование","Лимит запросов","Ответ сервиса"],
  uk:["Як працює проєкт","Пошук","Об’єднання","Ранжування","Ліміт запитів","Відповідь сервісу"]
 };
 let savedLanguage;
@@ -285,7 +282,7 @@ for (const [slug, category, stack] of projects) {
 }
 function setLanguage(value) {
  language = value;
- document.querySelector(".wordmark").title=({ru:"Повторить заставку",uk:"Повторити заставку",en:"Replay intro"})[language];
+ document.querySelector(".wordmark").title=({uk:"Повторити заставку",en:"Replay intro"})[language];
  picker.textContent = language==="uk"?"UA":language.toUpperCase();
  for (const option of languageOptions) {
   option.setAttribute("aria-pressed",String(option.dataset.lang===language));
@@ -295,8 +292,8 @@ function setLanguage(value) {
  const words = copy[language];
  document.querySelectorAll("[data-text]").forEach(node => { node.textContent=words[node.dataset.text]; });
  document.querySelectorAll("[data-aria]").forEach(node => { node.ariaLabel=words[node.dataset.aria]; });
- picker.ariaLabel = {en:"Language",uk:"Мова",ru:"Язык"}[language]+" · "+picker.textContent;
- const translation = {en:3,uk:4,ru:5}[language];
+ picker.ariaLabel = {en:"Language",uk:"Мова"}[language]+" · "+picker.textContent;
+ const translation = {en:3,uk:4}[language];
  for (const project of projects) {
   const panel = document.getElementById(project[0]);
   panel.querySelector(".category").textContent=words[project[1]];
@@ -436,7 +433,7 @@ function startEntrance(){
  fallback=setTimeout(finishEntrance,3100);
  const quiet=preference.matches;
  const title=opening.querySelector("strong");
- const welcome={en:"Welcome",ru:"Привет",uk:"Вітаю"}[language];
+ const welcome={en:"Welcome",uk:"Вітаю"}[language];
  title.replaceChildren(...Array.from(welcome,letter=>element("span",letter)));
  Array.from(title.children).forEach((letter,i)=>{
   reveal(letter,{opacity:0,transform:quiet?"none":"translateY(.32em)"},90+i*72,780);
