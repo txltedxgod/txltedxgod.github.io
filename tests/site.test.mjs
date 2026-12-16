@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import vm from 'node:vm';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -21,7 +22,13 @@ test('required static assets exist in docs/ and root', () => {
     assert.ok(fs.existsSync(full), `Missing static asset: ${rel}`);
     assert.ok(fs.statSync(full).size > 0, `Static asset is empty: ${rel}`);
   }
-  assert.match(docsHtml, /<meta\s+property="og:image"\s+content="https:\/\/prosefy\.me\/og\.png"\s*\/?>/);
+  const png = fs.readFileSync(path.join(ROOT, 'docs/og.png'));
+  assert.equal(png.readUInt32BE(16), 1200);
+  assert.equal(png.readUInt32BE(20), 630);
+  const version = createHash('sha256').update(png).digest('hex').slice(0, 10);
+  const image = 'https://prosefy.me/og.png?v=' + version;
+  assert.ok(docsHtml.includes('<meta property="og:image" content="' + image + '">'));
+  assert.ok(docsHtml.includes('<meta name="twitter:image" content="' + image + '">'));
   assert.match(docsHtml, /<link\s+rel="icon"[^>]+href="favicon\.svg"\s*\/?>/);
 });
 
