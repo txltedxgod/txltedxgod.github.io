@@ -73,3 +73,29 @@ test('canonical origin matches the Pages domain', () => {
   assert.equal(domain, 'prosefy.me');
   assert.ok(docsHtml.includes('<link rel="canonical" href="https://' + domain + '/">'));
 });
+
+test('reload clears the anchor and scrolls home without changing normal navigation', () => {
+  const script = docsHtml.match(/<head>[\s\S]*?<script>([\s\S]*?)<\/script>/)[1];
+  for (const type of ['reload', 'navigate', 'back_forward']) {
+    const history = { scrollRestoration: 'auto', replaceState: (_, __, url) => { history.url = url; } };
+    const window = {
+      addEventListener: (name, fn) => { window[name] = fn; },
+      scrollTo: ({top}) => { window.top = top; }
+    };
+    vm.runInNewContext(script, {
+      performance: { getEntriesByType: () => [{type}] },
+      location: {href: 'https://prosefy.me/?a=1#projects', hash: '#projects'},
+      history, window, requestAnimationFrame: fn => fn()
+    });
+    if (type === 'reload') {
+      assert.equal(history.url, 'https://prosefy.me/?a=1');
+      assert.equal(history.scrollRestoration, 'manual');
+      window.pageshow();
+      assert.equal(window.top, 0);
+    } else {
+      assert.equal(history.url, undefined);
+      assert.equal(window.pageshow, undefined);
+    }
+    assert.equal(history.scrollRestoration, 'auto');
+  }
+});

@@ -2,6 +2,20 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>
+// Reset only reloads. Keep deep links and back/forward navigation intact.
+if (performance.getEntriesByType("navigation")[0]?.type === "reload") {
+ const previousRestoration = history.scrollRestoration;
+ history.scrollRestoration = "manual";
+ if (location.hash) history.replaceState(history.state, "", location.href.split("#")[0]);
+ window.addEventListener("pageshow", () => {
+  requestAnimationFrame(() => {
+   window.scrollTo({top:0, left:0, behavior:"instant"});
+   history.scrollRestoration = previousRestoration;
+  });
+ }, {once:true});
+}
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>txltedxgod · Software &amp; systems engineer</title>
 <meta name="description" content="Selected projects in backend infrastructure, applied AI, and Telegram apps.">
