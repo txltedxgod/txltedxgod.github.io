@@ -1,2359 +1,503 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<!doctype html>
+<html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>txltedxgod — Software &amp; Systems Engineer</title>
-<meta name="description" content="High-throughput backend architecture, distributed systems, Telegram bots &amp; Mini Apps, and AI/ML infrastructure. 70+ open-source repositories." />
-<meta name="keywords" content="txltedxgod, software engineer, backend, Rust, Go, Python, C++, Telegram bot, aiogram, TMA, FastAPI, portfolio" />
-<meta name="author" content="txltedxgod" />
-<meta name="theme-color" content="#0c0e12" />
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-<meta http-equiv="Pragma" content="no-cache" />
-<meta http-equiv="Expires" content="0" />
-<link rel="canonical" href="https://txltedxgod.github.io/" />
-<link rel="icon" type="image/svg+xml" href="favicon.svg" />
-
-<!-- Open Graph -->
-<meta property="og:title" content="txltedxgod — Systems &amp; Software Engineer" />
-<meta property="og:description" content="Distributed systems, high-concurrency backends, Telegram Mini Apps, and production AI pipelines." />
-<meta property="og:type" content="website" />
-<meta property="og:url" content="https://txltedxgod.github.io/" />
-<meta property="og:site_name" content="txltedxgod" />
-<meta property="og:image" content="https://txltedxgod.github.io/og.png" />
-<meta property="og:locale" content="en_US" />
-<meta property="og:locale:alternate" content="uk_UA" />
-<meta property="og:locale:alternate" content="ru_RU" />
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>txltedxgod · Software &amp; systems engineer</title>
+<meta name="description" content="Selected projects in backend infrastructure, applied AI, and Telegram apps.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:url" content="https://prosefy.me/">
+<meta property="og:title" content="txltedxgod · Software &amp; systems engineer">
+<meta property="og:image" content="https://prosefy.me/og.png">
+<meta name="theme-color" content="#fafafa">
+<link rel="canonical" href="https://prosefy.me/">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" media="print" onload="this.media='all'">
 <style>
-/* === CSS VARIABLES (PURE MONOCHROME & SLATE PALETTE) === */
-:root {
-  color-scheme: dark;
-  --bg: #0c0e12;
-  --bg-subtle: #12151c;
-  --bg-elevated: #181b24;
-  --surface: rgba(255, 255, 255, 0.035);
-  --surface-hover: rgba(255, 255, 255, 0.075);
-  --surface-glass: rgba(255, 255, 255, 0.04);
-  --surface-glass-border: rgba(255, 255, 255, 0.1);
-  
-  --text: #f4f4f6;
-  --text-soft: #a1a1aa;
-  --text-muted: #71717a;
-  
-  --border: rgba(255, 255, 255, 0.09);
-  --border-hover: rgba(255, 255, 255, 0.32);
-  --border-strong: rgba(255, 255, 255, 0.18);
 
-  --accent-white: #ffffff;
-  --accent-silver: #d4d4d8;
-  --accent-grad: linear-gradient(135deg, #ffffff 0%, #a1a1aa 100%);
-  --glow-white: 0 0 28px rgba(255, 255, 255, 0.14);
-  --glow-hover: 0 16px 45px -10px rgba(0, 0, 0, 0.7), 0 0 35px rgba(255, 255, 255, 0.09);
-
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --radius-full: 9999px;
-
-  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "SF Pro Display", sans-serif;
-  --font-mono: "JetBrains Mono", "Fira Code", Consolas, monospace;
-  --page-width: 960px;
-}
-
-[data-theme="light"] {
-  color-scheme: light;
-  --bg: #f5f5f7;
-  --bg-subtle: #eaecee;
-  --bg-elevated: #ffffff;
-  --surface: rgba(0, 0, 0, 0.035);
-  --surface-hover: rgba(0, 0, 0, 0.065);
-  --surface-glass: rgba(255, 255, 255, 0.8);
-  --surface-glass-border: rgba(0, 0, 0, 0.1);
-  --text: #111317;
-  --text-soft: #52525b;
-  --text-muted: #858592;
-  --border: rgba(0, 0, 0, 0.09);
-  --border-hover: rgba(0, 0, 0, 0.3);
-  --border-strong: rgba(0, 0, 0, 0.18);
-  --accent-white: #111317;
-  --accent-silver: #3f3f46;
-  --accent-grad: linear-gradient(135deg, #111317 0%, #52525b 100%);
-  --glow-white: 0 4px 20px rgba(0, 0, 0, 0.08);
-  --glow-hover: 0 16px 45px -10px rgba(0, 0, 0, 0.14), 0 0 30px rgba(0, 0, 0, 0.06);
-}
-
-/* === RESET & BASE === */
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--font-sans);
-  font-size: 16px;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  min-height: 100vh;
-  position: relative;
-  overflow-x: hidden;
-  transition: background 0.35s ease, color 0.35s ease;
-}
-
-/* Ambient Charcoal/Obsidian Mesh Glow (NO dead pitch black) */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-  background:
-    radial-gradient(1200px 650px at 50% -80px, rgba(255, 255, 255, 0.06), transparent 70%),
-    radial-gradient(850px 500px at 90% 25%, rgba(255, 255, 255, 0.025), transparent 70%),
-    radial-gradient(900px 650px at 10% 80%, rgba(255, 255, 255, 0.025), transparent 70%),
-    linear-gradient(180deg, var(--bg-subtle) 0%, var(--bg) 100%);
-}
-
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-  opacity: 0.02;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-a { color: inherit; text-decoration: none; }
-svg { display: block; flex-shrink: 0; }
-
-/* === WELCOME GREETING OVERLAY (ALWAYS ON ENTRY) === */
-.welcome-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  background: rgba(10, 12, 16, 0.78);
-  backdrop-filter: blur(28px) saturate(140%);
-  -webkit-backdrop-filter: blur(28px) saturate(140%);
-  opacity: 1;
-  visibility: visible;
-  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.45s ease;
-}
-
-[data-theme="light"] .welcome-overlay {
-  background: rgba(245, 245, 247, 0.82);
-}
-
-.welcome-overlay.closing {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.welcome-overlay.closed {
-  display: none;
-}
-
-.welcome-backdrop {
-  position: absolute;
-  inset: 0;
-  cursor: pointer;
-}
-
-.welcome-card {
-  position: relative;
-  z-index: 2;
-  max-width: 520px;
-  width: 100%;
-  padding: 44px 36px;
-  border-radius: var(--radius-lg);
-  text-align: center;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.02) 100%);
-  backdrop-filter: blur(32px) saturate(160%);
-  -webkit-backdrop-filter: blur(32px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 
-    0 24px 65px -15px rgba(0, 0, 0, 0.8),
-    0 0 45px rgba(255, 255, 255, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.25);
-  animation: welcomePop 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-[data-theme="light"] .welcome-card {
-  background: rgba(255, 255, 255, 0.9);
-  border-color: rgba(0, 0, 0, 0.12);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
-}
-
-@keyframes welcomePop {
-  from { opacity: 0; transform: translateY(20px) scale(0.96); filter: blur(6px); }
-  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
-}
-
-.welcome-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 60px;
-  height: 60px;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  margin-bottom: 20px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
-}
-
-.welcome-icon-spin {
-  animation: spinOrbital 18s linear infinite;
-}
-
-
-.welcome-title {
-  font-size: 27px;
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  color: var(--text);
-  margin-bottom: 14px;
-  line-height: 1.2;
-}
-
-.welcome-desc {
-  font-size: 15px;
-  color: var(--text-soft);
-  line-height: 1.6;
-  margin-bottom: 30px;
-}
-
-.welcome-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 13px 30px;
-  border-radius: var(--radius-md);
-  font-size: 15px;
-  font-weight: 700;
-  color: #0c0e12;
-  background: #ffffff;
-  border: none;
-  cursor: pointer;
-  box-shadow: 0 4px 20px rgba(255, 255, 255, 0.35);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-[data-theme="light"] .welcome-btn {
-  color: #ffffff;
-  background: #111317;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
-}
-
-.welcome-btn:hover {
-  transform: translateY(-2px) scale(1.02);
-  box-shadow: 0 8px 30px rgba(255, 255, 255, 0.55);
-}
-
-.welcome-btn:hover .icon-arrow-slide {
-  transform: translateX(4px);
-}
-
-.welcome-hint {
-  margin-top: 18px;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  color: var(--text-muted);
-}
-
-/* === NAVIGATION (GLASSMORPHIC) === */
-.nav {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 16px 28px;
-  backdrop-filter: blur(24px) saturate(160%);
-  -webkit-backdrop-filter: blur(24px) saturate(160%);
-  background: rgba(12, 14, 18, 0.75);
-  border-bottom: 1px solid var(--border);
-  transition: border-color 0.3s ease, background 0.3s ease;
-}
-
-[data-theme="light"] .nav {
-  background: rgba(245, 245, 247, 0.8);
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-weight: 800;
-  font-size: 18px;
-  letter-spacing: -0.02em;
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.brand:hover {
-  transform: translateY(-1px);
-}
-
-.brand-badge {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  display: grid;
-  place-items: center;
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
-  color: var(--accent-white);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.15);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.brand:hover .brand-badge {
-  transform: scale(1.08) rotate(-4deg);
-  border-color: var(--border-hover);
-  box-shadow: 0 4px 16px rgba(255, 255, 255, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.3);
-}
-
-.nav-controls {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.lang-switch {
-  display: flex;
-  padding: 3px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-full);
-}
-
-.lang-btn {
-  all: unset;
-  cursor: pointer;
-  font-size: 11.5px;
-  font-weight: 700;
-  font-family: var(--font-mono);
-  padding: 5px 11px;
-  border-radius: var(--radius-full);
-  color: var(--text-soft);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.lang-btn:hover { color: var(--text); }
-.lang-btn.active {
-  color: #0c0e12;
-  background: #ffffff;
-  box-shadow: 0 2px 10px rgba(255, 255, 255, 0.3);
-}
-
-[data-theme="light"] .lang-btn.active {
-  color: #ffffff;
-  background: #111317;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
-}
-
-.theme-btn {
-  all: unset;
-  cursor: pointer;
-  width: 36px;
-  height: 36px;
-  display: grid;
-  place-items: center;
-  border-radius: var(--radius-full);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  color: var(--text-soft);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.theme-btn:hover {
-  color: var(--accent-white);
-  border-color: var(--border-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
-}
-
-/* === MAIN LAYOUT === */
-main {
-  max-width: var(--page-width);
-  margin: 0 auto;
-  padding: 48px 24px 100px;
-}
-
-/* === HERO SECTION & CONSOLE TYPER === */
-.hero {
-  padding: 56px 0 28px;
-  text-align: center;
-}
-
-.console-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 20px;
-  border-radius: var(--radius-md);
-  background: rgba(14, 17, 24, 0.7);
-  backdrop-filter: blur(24px) saturate(150%);
-  -webkit-backdrop-filter: blur(24px) saturate(150%);
-  border: 1px solid var(--border-strong);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  font-family: var(--font-mono);
-  font-size: 13.5px;
-  margin-bottom: 28px;
-  will-change: transform, box-shadow;
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.3s ease,
-              box-shadow 0.3s ease;
-  max-width: 100%;
-}
-
-[data-theme="light"] .console-badge {
-  background: rgba(255, 255, 255, 0.85);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-}
-
-.console-badge:hover {
-  transform: translateY(-3px);
-  border-color: var(--border-hover);
-  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.6), 0 0 24px rgba(255, 255, 255, 0.08);
-}
-
-.console-badge-dots {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-}
-
-.c-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.2);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-}
-
-[data-theme="light"] .c-dot {
-  background: rgba(0, 0, 0, 0.15);
-  border-color: rgba(0, 0, 0, 0.1);
-}
-
-.console-badge-line {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.console-badge-prompt {
-  color: var(--text-muted);
-  font-weight: 700;
-}
-
-.console-badge-cmd {
-  color: var(--text-soft);
-  font-weight: 600;
-}
-
-.console-badge-arrow {
-  color: var(--text-muted);
-}
-
-.console-badge-text {
-  color: #ffffff;
-  font-weight: 700;
-  text-shadow: 0 0 12px rgba(255, 255, 255, 0.3);
-}
-
-[data-theme="light"] .console-badge-text {
-  color: #111317;
-  text-shadow: none;
-}
-
-.console-cursor {
-  display: inline-block;
-  margin-left: 2px;
-  color: #ffffff;
-  font-weight: 700;
-  animation: consoleCursorBlink 0.9s step-end infinite;
-}
-
-[data-theme="light"] .console-cursor {
-  color: #111317;
-}
-
-@keyframes consoleCursorBlink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
-}
-
-.hero h1 {
-  font-size: clamp(36px, 6vw, 62px);
-  font-weight: 900;
-  line-height: 1.08;
-  letter-spacing: -0.035em;
-  margin-bottom: 20px;
-  background: linear-gradient(135deg, #ffffff 40%, #a1a1aa 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-[data-theme="light"] .hero h1 {
-  background: linear-gradient(135deg, #111317 40%, #52525b 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.hero p {
-  font-size: 18.5px;
-  color: var(--text-soft);
-  max-width: 660px;
-  margin: 0 auto 32px;
-  line-height: 1.6;
-}
-
-/* === CTA BUTTONS === */
-.cta-group {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  justify-content: center;
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 22px;
-  border-radius: var(--radius-md);
-  font-size: 14.5px;
-  font-weight: 600;
-  cursor: pointer;
-  border: 1px solid transparent;
-  will-change: transform, box-shadow;
-  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.btn.primary {
-  background: #ffffff;
-  color: #0c0e12;
-  box-shadow: 0 4px 20px rgba(255, 255, 255, 0.28);
-}
-
-[data-theme="light"] .btn.primary {
-  background: #111317;
-  color: #ffffff;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
-}
-
-.btn.primary:hover {
-  transform: translateY(-3px) scale(1.02);
-  box-shadow: 0 8px 30px rgba(255, 255, 255, 0.45);
-}
-
-.btn.primary:hover .icon-tg-anim {
-  transform: translate(2px, -2px) rotate(-8deg);
-}
-
-.btn.secondary {
-  background: var(--surface);
-  color: var(--text);
-  border-color: var(--border);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-}
-
-.btn.secondary:hover {
-  background: var(--surface-hover);
-  border-color: var(--border-hover);
-  transform: translateY(-3px);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 20px rgba(255, 255, 255, 0.08);
-}
-
-/* === STATS BAR (FROSTED GLASS & HOVER LIFT) === */
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 16px;
-  margin: 52px 0;
-}
-
-.stat-card {
-  padding: 24px 20px;
-  border-radius: var(--radius-md);
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.015) 100%);
-  backdrop-filter: blur(20px) saturate(150%);
-  -webkit-backdrop-filter: blur(20px) saturate(150%);
-  border: 1px solid var(--border);
-  box-shadow: 0 14px 35px -8px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  text-align: center;
-  will-change: transform, box-shadow, border-color;
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.35s ease;
-}
-
-.stat-card:hover {
-  border-color: var(--border-hover);
-  transform: translateY(-8px);
-  box-shadow: 0 24px 50px -10px rgba(0, 0, 0, 0.65), 0 0 30px rgba(255, 255, 255, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-}
-
-.stat-num {
-  font-size: 32px;
-  font-weight: 900;
-  font-family: var(--font-mono);
-  letter-spacing: -0.02em;
-  background: var(--accent-grad);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  margin-bottom: 4px;
-}
-
-.stat-label {
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
-/* === SECTION HEADERS === */
-.section-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 24px;
-}
-
-.section-icon {
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  display: grid;
-  place-items: center;
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
-  color: var(--text);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.section-header:hover .section-icon {
-  transform: scale(1.08);
-  border-color: var(--border-hover);
-  box-shadow: 0 0 18px rgba(255, 255, 255, 0.15);
-}
-
-.section-title {
-  font-size: 24px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-
-/* === TECH STACK PILLS (MONOCHROME GLOW) === */
-.chips-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 52px;
-}
-
-.tech-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
-  border-radius: var(--radius-full);
-  background: var(--surface-glass);
-  border: 1px solid var(--border);
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--text-soft);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  will-change: transform, box-shadow, border-color;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.tech-chip:hover {
-  color: var(--text);
-  border-color: var(--border-hover);
-  transform: translateY(-4px);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35), 0 0 20px rgba(255, 255, 255, 0.08);
-}
-
-.tech-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #ffffff;
-  box-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
-  opacity: 0.85;
-  transition: all 0.25s ease;
-}
-
-.tech-chip:hover .tech-dot {
-  opacity: 1;
-  box-shadow: 0 0 12px rgba(255, 255, 255, 1);
-  transform: scale(1.2);
-}
-
-/* === FEATURED PROJECTS GRID (BUTTERY HOVER LIFT) === */
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-  gap: 20px;
-  margin-bottom: 60px;
-}
-
-.project-card {
-  padding: 28px;
-  border-radius: var(--radius-lg);
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.015) 100%);
-  backdrop-filter: blur(24px) saturate(150%);
-  -webkit-backdrop-filter: blur(24px) saturate(150%);
-  border: 1px solid var(--border);
-  box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  will-change: transform, box-shadow, border-color;
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.35s ease;
-  position: relative;
-  overflow: hidden;
-}
-
-.project-card::before {
-  content: "";
-  position: absolute;
-  top: 0; left: 0; right: 0; height: 1.5px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
-  opacity: 0;
-  transition: opacity 0.35s ease;
-}
-
-.project-card:hover {
-  border-color: var(--border-hover);
-  transform: translateY(-9px);
-  box-shadow: 0 28px 60px -12px rgba(0, 0, 0, 0.7), 0 0 35px rgba(255, 255, 255, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.22);
-}
-
-.project-card:hover::before { opacity: 1; }
-
-.project-top {
-  margin-bottom: 20px;
-}
-
-.project-badge-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 14px;
-}
-
-.project-tag {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: var(--radius-sm);
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--text-soft);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.project-tag.live {
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.25);
-  box-shadow: 0 0 12px rgba(255, 255, 255, 0.1);
-}
-
-.project-title {
-  font-size: 20px;
-  font-weight: 800;
-  margin-bottom: 8px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--text);
-}
-
-.project-desc {
-  font-size: 14.5px;
-  color: var(--text-soft);
-  line-height: 1.55;
-  margin-bottom: 18px;
-}
-
-.project-stack {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 20px;
-}
-
-.stack-pill {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  padding: 3px 8px;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.035);
-  color: var(--text-muted);
-  border: 1px solid var(--border);
-}
-
-.project-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.project-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--text);
-  padding: 8px 14px;
-  border-radius: var(--radius-sm);
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  will-change: transform, box-shadow;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.project-btn:hover {
-  background: rgba(255, 255, 255, 0.14);
-  border-color: var(--border-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), 0 0 16px rgba(255, 255, 255, 0.08);
-}
-
-.project-btn:hover .icon-arrow-slide {
-  transform: translate(2px, -2px);
-}
-
-.project-btn.sub {
-  color: var(--text-soft);
-  background: var(--surface);
-  border-color: var(--border);
-}
-
-.project-btn.sub:hover {
-  color: var(--text);
-  border-color: var(--border-hover);
-}
-
-/* === INTERACTIVE TERMINAL (DEEP MONOCHROME WORKSTATION) === */
-.terminal-window {
-  margin-bottom: 60px;
-  background: #080a0f;
-  background-image: 
-    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255, 255, 255, 0.06), transparent 70%),
-    linear-gradient(180deg, rgba(16, 20, 28, 0.8) 0%, rgba(8, 10, 15, 0.98) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 14px;
-  overflow: hidden;
-  box-shadow: 
-    0 24px 70px -15px rgba(0, 0, 0, 0.85),
-    0 0 0 1px rgba(255, 255, 255, 0.05),
-    inset 0 1px 0 rgba(255, 255, 255, 0.16);
-  position: relative;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.terminal-window:hover {
-  border-color: rgba(255, 255, 255, 0.2);
-  box-shadow: 
-    0 30px 80px -15px rgba(0, 0, 0, 0.9),
-    0 0 0 1px rgba(255, 255, 255, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.22);
-}
-
-[data-theme="light"] .terminal-window {
-  background: #ffffff;
-  background-image: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
-  border-color: rgba(0, 0, 0, 0.12);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.04);
-}
-
-.terminal-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px 16px;
-  background: rgba(12, 15, 22, 0.92);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-}
-
-[data-theme="light"] .terminal-header {
-  background: #f1f5f9;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
-}
-
-.terminal-dots {
-  display: flex;
-  gap: 7px;
-  align-items: center;
-}
-
-.terminal-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.12);
-  transition: background 0.2s ease, border-color 0.2s ease;
-}
-
-.terminal-window:hover .terminal-dot {
-  background: rgba(255, 255, 255, 0.25);
-  border-color: rgba(255, 255, 255, 0.4);
-}
-
-[data-theme="light"] .terminal-dot {
-  background: rgba(0, 0, 0, 0.15);
-  border-color: rgba(0, 0, 0, 0.2);
-}
-
-[data-theme="light"] .terminal-window:hover .terminal-dot {
-  background: rgba(0, 0, 0, 0.3);
-  border-color: rgba(0, 0, 0, 0.5);
-}
-
-.terminal-tab {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 3px 12px;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  color: var(--text-soft);
-  font-weight: 500;
-  letter-spacing: 0.02em;
-}
-
-[data-theme="light"] .terminal-tab {
-  background: rgba(0, 0, 0, 0.04);
-  border-color: rgba(0, 0, 0, 0.08);
-  color: #334155;
-}
-
-.terminal-session {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--text-muted);
-  font-size: 11px;
-  font-family: var(--font-mono);
-}
-
-.term-status-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #ffffff;
-  box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
-  animation: pulseDot 2.4s ease-in-out infinite;
-}
-
-[data-theme="light"] .term-status-dot {
-  background: #0f172a;
-  box-shadow: 0 0 6px rgba(15, 23, 42, 0.4);
-}
-
-.terminal-body {
-  padding: 22px 24px;
-  min-height: 220px;
-  max-height: 400px;
-  overflow-y: auto;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  line-height: 1.65;
-  color: #e2e8f0;
-  scroll-behavior: smooth;
-  background: radial-gradient(ellipse 100% 100% at 50% 0%, rgba(255, 255, 255, 0.015), transparent 70%);
-}
-
-[data-theme="light"] .terminal-body {
-  color: #0f172a;
-  background: transparent;
-}
-
-.terminal-body::-webkit-scrollbar {
-  width: 6px;
-}
-
-.terminal-body::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.terminal-body::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.12);
-  border-radius: 3px;
-}
-
-.terminal-body::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.25);
-}
-
-.terminal-output {
-  white-space: pre-wrap;
-  word-break: break-word;
-  margin-bottom: 14px;
-}
-
-.term-history-cmd {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 6px;
-  font-weight: 600;
-}
-
-.term-history-out {
-  margin-bottom: 8px;
-}
-
-.term-prompt-tag {
-  color: #ffffff;
-  font-weight: 700;
-}
-
-[data-theme="light"] .term-prompt-tag {
-  color: #0f172a;
-}
-
-.term-cmd-text {
-  color: #ffffff;
-  font-weight: 600;
-}
-
-[data-theme="light"] .term-cmd-text {
-  color: #0f172a;
-}
-
-.term-hl {
-  color: #ffffff;
-  font-weight: 700;
-  text-shadow: 0 0 10px rgba(255, 255, 255, 0.25);
-}
-
-[data-theme="light"] .term-hl {
-  color: #0f172a;
-  text-shadow: none;
-}
-
-.term-violet {
-  color: #cbd5e1;
-}
-
-.term-green {
-  color: #f8fafc;
-  font-weight: 600;
-}
-
-[data-theme="light"] .term-green {
-  color: #0f172a;
-}
-
-.term-dim {
-  color: var(--text-muted);
-}
-
-.term-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 10px 0;
-  font-size: 12px;
-}
-
-.term-table th, .term-table td {
-  padding: 6px 12px;
-  text-align: left;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-[data-theme="light"] .term-table th, [data-theme="light"] .term-table td {
-  border-color: rgba(0, 0, 0, 0.08);
-}
-
-.term-table th {
-  background: rgba(255, 255, 255, 0.05);
-  color: #ffffff;
-  font-weight: 700;
-}
-
-[data-theme="light"] .term-table th {
-  background: rgba(0, 0, 0, 0.04);
-  color: #0f172a;
-}
-
-.term-table td {
-  color: var(--text-soft);
-}
-
-.terminal-pills-bar {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 7px;
-  padding: 10px 18px;
-  background: rgba(10, 13, 19, 0.85);
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-}
-
-[data-theme="light"] .terminal-pills-bar {
-  background: #f8fafc;
-  border-top: 1px solid rgba(0, 0, 0, 0.06);
-}
-
-.term-pill-hint {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  margin-right: 4px;
-}
-
-.term-pill-btn {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 500;
-  padding: 4px 10px;
-  border-radius: 5px;
-  background: rgba(255, 255, 255, 0.04);
-  color: rgba(255, 255, 255, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  cursor: pointer;
-  transition: all 0.15s ease;
-}
-
-.term-pill-btn:hover {
-  background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.28);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-}
-
-[data-theme="light"] .term-pill-btn {
-  background: #ffffff;
-  color: #475569;
-  border-color: rgba(0, 0, 0, 0.1);
-}
-
-[data-theme="light"] .term-pill-btn:hover {
-  background: #0f172a;
-  color: #ffffff;
-  border-color: #0f172a;
-}
-
-.terminal-input-bar {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 18px;
-  background: rgba(8, 10, 15, 0.98);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-[data-theme="light"] .terminal-input-bar {
-  background: #ffffff;
-  border-top: 1px solid rgba(0, 0, 0, 0.08);
-}
-
-.term-input-prompt {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  font-weight: 600;
-  white-space: nowrap;
-  user-select: none;
-}
-
-.term-prompt-user {
-  color: #ffffff;
-  font-weight: 700;
-}
-
-.term-prompt-at {
-  color: rgba(255, 255, 255, 0.4);
-}
-
-.term-prompt-host {
-  color: rgba(255, 255, 255, 0.85);
-}
-
-.term-prompt-colon {
-  color: rgba(255, 255, 255, 0.4);
-}
-
-.term-prompt-path {
-  color: #ffffff;
-}
-
-.term-prompt-dollar {
-  color: rgba(255, 255, 255, 0.5);
-  font-weight: 700;
-  margin-left: 2px;
-}
-
-[data-theme="light"] .term-prompt-user,
-[data-theme="light"] .term-prompt-host,
-[data-theme="light"] .term-prompt-path {
-  color: #0f172a;
-}
-
-[data-theme="light"] .term-prompt-at,
-[data-theme="light"] .term-prompt-colon,
-[data-theme="light"] .term-prompt-dollar {
-  color: rgba(15, 23, 42, 0.5);
-}
-
-.term-input {
-  flex: 1;
-  background: transparent;
-  border: none;
-  outline: none;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  color: #ffffff;
-  caret-color: #ffffff;
-}
-
-[data-theme="light"] .term-input {
-  color: #0f172a;
-  caret-color: #0f172a;
-}
-
-.term-input::placeholder {
-  color: rgba(255, 255, 255, 0.3);
-}
-
-[data-theme="light"] .term-input::placeholder {
-  color: rgba(0, 0, 0, 0.35);
-}
-
-.term-enter-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: transparent;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-}
-
-.term-enter-kbd {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  padding: 4px 9px;
-  border-radius: 5px;
-  background: rgba(255, 255, 255, 0.08);
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 2px 0 rgba(255, 255, 255, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.15);
-  transition: all 0.15s ease;
-}
-
-.term-enter-btn:hover .term-enter-kbd {
-  background: rgba(255, 255, 255, 0.16);
-  border-color: rgba(255, 255, 255, 0.3);
-  transform: translateY(1px);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.1);
-}
-
-[data-theme="light"] .term-enter-kbd {
-  background: #f1f5f9;
-  color: #0f172a;
-  border-color: rgba(0, 0, 0, 0.15);
-  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.1);
-}
-
-[data-theme="light"] .term-enter-btn:hover .term-enter-kbd {
-  background: #e2e8f0;
-  border-color: rgba(0, 0, 0, 0.25);
-}
-
-/* === ENGINEERING CAPABILITIES (GLASS & LIFT) === */
-.strengths-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-  margin-bottom: 60px;
-}
-
-.strength-card {
-  padding: 26px;
-  border-radius: var(--radius-md);
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.015) 100%);
-  backdrop-filter: blur(20px) saturate(150%);
-  -webkit-backdrop-filter: blur(20px) saturate(150%);
-  border: 1px solid var(--border);
-  box-shadow: 0 14px 35px -8px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  will-change: transform, box-shadow, border-color;
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-              box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.35s ease;
-}
-
-.strength-card:hover {
-  border-color: var(--border-hover);
-  transform: translateY(-7px);
-  box-shadow: 0 22px 50px -10px rgba(0, 0, 0, 0.65), 0 0 30px rgba(255, 255, 255, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-}
-
-.strength-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--text);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  margin-bottom: 16px;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.strength-card:hover .strength-icon {
-  transform: scale(1.08);
-  border-color: var(--border-hover);
-  box-shadow: 0 0 18px rgba(255, 255, 255, 0.15);
-}
-
-.strength-title {
-  font-size: 17px;
-  font-weight: 700;
-  margin-bottom: 8px;
-  color: var(--text);
-}
-
-.strength-desc {
-  font-size: 14px;
-  color: var(--text-soft);
-  line-height: 1.55;
-}
-
-/* === CONTACT SECTION === */
-.contact-box {
-  padding: 48px 32px;
-  border-radius: var(--radius-lg);
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.015) 100%);
-  backdrop-filter: blur(24px) saturate(150%);
-  -webkit-backdrop-filter: blur(24px) saturate(150%);
-  border: 1px solid var(--border-strong);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.15);
-  text-align: center;
-  margin-bottom: 60px;
-  transition: border-color 0.35s ease, box-shadow 0.35s ease;
-}
-
-.contact-box:hover {
-  border-color: var(--border-hover);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 30px rgba(255, 255, 255, 0.08);
-}
-
-.contact-box h2 {
-  font-size: 32px;
-  font-weight: 800;
-  margin-bottom: 12px;
-}
-
-.contact-box p {
-  color: var(--text-soft);
-  font-size: 17px;
-  max-width: 540px;
-  margin: 0 auto 28px;
-}
-
-.contact-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 18px;
-  border-radius: var(--radius-full);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  font-weight: 600;
-  margin-bottom: 24px;
-  color: var(--text-soft);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-}
-
-/* === FOOTER === */
-footer {
-  border-top: 1px solid var(--border);
-  padding: 32px 0 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 13.5px;
-  color: var(--text-muted);
-}
-
-/* SVG MICRO-ANIMATIONS */
-.icon-arrow-slide {
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.icon-tg-anim {
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-@media (max-width: 680px) {
-  .console-badge { font-size: 11.5px; padding: 7px 12px; gap: 6px; }
-  .console-badge-dots { display: none; }
-  .nav { padding: 12px 18px; }
-  main { padding: 32px 16px 80px; }
-  .stats-grid { grid-template-columns: 1fr 1fr; }
-  .strengths-grid { grid-template-columns: 1fr; gap: 14px; }
-  .contact-box { padding: 36px 20px; }
-  .project-actions { flex-direction: column; align-items: stretch; }
-  .welcome-card { padding: 34px 22px; }
-  .welcome-title { font-size: 23px; }
-}
+:root{color-scheme:light;--background:#fafafa;--panel:#f2f2f2;--ink:#141414;--muted:#565656;--line:#dadada;--accent:#1d1d1d;--signal:#333;--margin:clamp(20px,5vw,80px);--body:Manrope,system-ui,sans-serif;--display:"Space Grotesk",Manrope,system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--background);color:var(--ink);font:500 1rem/1.65 var(--body)}
+a{color:inherit;text-underline-offset:.24em}
+button{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+:focus-visible{outline:2px solid var(--signal);outline-offset:5px}
+.wrap{width:min(100% - var(--margin)*2,1320px);margin-inline:auto}
+.skip{position:fixed;top:.75rem;left:1rem;translate:0 -150%;z-index:5;background:var(--ink);color:var(--background);padding:.5rem 1rem}
+.skip:focus{translate:0}
+header{border-bottom:1px solid var(--line)}
+.bar{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:1.25rem}
+.wordmark{font:700 1.15rem var(--display);text-decoration:none;display:flex;align-items:center;gap:.65rem;white-space:nowrap}
+.mark{width:1.25rem;height:1.25rem;background:var(--accent);rotate:-14deg;border-radius:4px 10px 5px 8px;box-shadow:.22rem .2rem 0 #a0a0a0}
+header{position:relative;z-index:3}
+.nav{display:flex;align-items:center;gap:1rem}
+.nav-links{position:relative;display:flex;isolation:isolate}
+.nav a{padding:0 1rem;display:grid;align-items:center;min-height:44px;font-size:.875rem;text-decoration:none;}
+.language{position:relative}
+#language{display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid #d5d5d5;border-radius:22px;background:#fff;height:40px;width:70px;font-size:.81rem;font-weight:700;}
+#language::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+#language[aria-expanded=true]{background:#181818;color:white;border-color:#181818}
+#language[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
+#language-list{position:absolute;right:0;top:calc(100% + 10px);width:178px;padding:6px;border-radius:18px;border:1px solid #ddd;background:white;box-shadow:0 12px 35px #0001,0 2px 6px #00000008;transform-origin:top right;transform:translateY(-8px) scale(.94);opacity:0;visibility:hidden;transition:opacity .2s,transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s}
+#language[aria-expanded=true]+#language-list{visibility:visible;opacity:1;transform:none;transition-delay:0s}
+#language-list button{border:0;display:flex;align-items:center;justify-content:space-between;width:100%;padding:0 12px;min-height:44px;border-radius:12px;background:transparent;font-size:.88rem;transition:background-color .26s}
+#language-list button[aria-pressed=true]{font-weight:800}
+#language-list button[aria-pressed=true]::after{content:"";width:6px;height:11px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg)}
+#language-list button:focus-visible{background:#eee;outline-offset:-2px}
+@media(max-width:520px){.nav a{--pad:.5rem;padding-inline:.5rem}#language{width:58px;gap:7px}}
+@media(max-width:395px){.bar .nav{gap:4px}.bar .nav a{--pad:6px;padding-inline:6px}.bar .wordmark{gap:6px;font-size:.9rem}}
+.hero{min-height:clamp(540px,72vh,770px);display:grid;grid-template-columns:1fr .95fr;align-items:center;gap:clamp(28px,5vw,82px);padding-block:clamp(48px,8vw,95px)}
+.hero-copy{position:relative;z-index:1;min-width:0}
+.role{font-size:clamp(.76rem,1.1vw,.94rem);color:var(--accent);margin:0 0 1.2rem;font-weight:800}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:var(--display);line-height:.98;letter-spacing:-.063em;font-weight:700}
+h1{font-size:clamp(3.2rem,7.05vw,7.1rem);max-width:10ch;text-wrap:balance}
+h1 span{display:block}h1 span:last-child{color:#535353}
+.intro{color:var(--muted);max-width:39ch;margin-top:1.5rem;font-size:clamp(.96rem,1.4vw,1.1rem)}
+.actions{display:flex;align-items:center;gap:1.35rem;flex-wrap:wrap;margin-top:1.9rem}
+.primary,.text-link{display:inline-flex;align-items:center;gap:.66rem;font-weight:800;text-decoration:none;font-size:.88rem}
+.primary{padding:.75rem 1.15rem;background:var(--ink);color:#fff;border-radius:999px;}
+.text-link{min-height:44px}
+.visual{isolation:isolate;position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:clamp(340px,38vw,505px);overflow:hidden;border:1px solid #d5d5d5;border-radius:25px;background:#f6f6f6;box-shadow:0 24px 70px #00000012;}
+.visual::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 39px,#00000014 40px),repeating-linear-gradient(0deg,transparent 0 39px,#00000014 40px);z-index:-2}
+.visual-head,.visual-foot{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:clamp(.9rem,2.4vw,1.5rem);font-size:.75rem}
+.visual-head{align-items:flex-start;color:var(--accent)}
+.visual-head strong{display:block;font:700 clamp(1.05rem,2vw,1.5rem) var(--display);color:var(--ink);margin-top:.22rem}
+.visual-foot{margin-top:auto;flex-wrap:wrap}
+.visual{touch-action:pan-y}
+
+.carousel-nav{display:flex;align-items:center;background:white;border:1px solid #d6d6d6;border-radius:999px;position:relative}
+.carousel-nav::after{content:"";position:absolute;left:50%;height:16px;width:1px;background:#ddd;pointer-events:none}
+.carousel-nav button{display:grid;place-items:center;width:49px;height:44px;background:transparent;border:0;border-radius:24px 0 0 24px}
+#next-card{border-radius:0 24px 24px 0}
+.arrow{width:18px;height:18px;display:block;flex:none;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+.carousel-nav .arrow{width:21px;height:21px}
+#open-case{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;font-size:.82rem}
+.visual-foot a{color:var(--accent);font-weight:800;text-decoration:none}
+.traffic{position:relative;margin:auto 6%;border-radius:16px;background:#fffffffa;box-shadow:0 10px 28px #0000000c,0 1px 3px #0001;border:1px solid #ddd;overflow:hidden;font:500 clamp(.74rem,1vw,.89rem)/1.4 var(--body)}
+.command,.step{display:flex;align-items:center;gap:.65em;padding:0 6%;min-height:clamp(39px,3.8vw,52px)}
+.command{background:#1c1c1c;color:white;font:500 clamp(.7rem,1vw,.88rem)/1.4 Consolas,monospace;padding-block:.65em;overflow-wrap:anywhere}
+.command::before{content:"";width:6px;height:6px;border:solid #ccc;border-width:1.5px 1.5px 0 0;transform:rotate(45deg);margin-right:.3em;flex:none}
+.step{position:relative;color:#555}
+.step b{margin-left:auto;color:#171717;text-align:right;font-weight:700}
+.step+.step{border-top:1px solid #ededed}
+.step::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:#222;box-shadow:0 0 0 4px #eee}
+.traffic[data-running] .step{animation:trace 6s ease-in-out infinite;animation-delay:var(--offset)}
+.traffic[data-running] .step::before{animation:pulse 6s ease-in-out infinite;animation-delay:var(--offset)}
+@keyframes trace{0%,32%,100%{background-color:transparent}12%,20%{background-color:#f1f1f1}}
+@keyframes pulse{0%,32%,100%{box-shadow:0 0 0 3px #eee}14%{box-shadow:0 0 0 6px #0002}}
+.skeleton{position:absolute;inset:0;display:grid;align-content:space-evenly;background:white;padding-inline:6%;pointer-events:none}
+.skeleton i{height:.82em;border-radius:6px;background:#e6e6e6}
+.skeleton i:nth-child(1){width:66%;height:1.1em}
+.skeleton i:nth-child(3){width:78%}
+.skeleton i:last-child{width:88%}
+.skeleton[data-started]::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 25%,#ffffffde 50%,transparent 75%);animation:sheen .72s ease-in-out both}
+@keyframes sheen{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@media(max-width:420px){.traffic{margin-inline:4%}.step,.command{padding-inline:4%}.step{font-size:.7rem}}
+.work{padding-block:0 clamp(58px,9vw,115px)}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:clamp(1.35rem,3vw,2.8rem)}
+h2{font-size:clamp(2.7rem,6.2vw,5.8rem)}
+.section-head p{color:var(--muted);margin-top:.75rem}
+.project-list{border-top:1px solid var(--line)}
+.project{border-bottom:1px solid var(--line)}
+.project summary{list-style:none;display:grid;grid-template-columns:1fr minmax(7rem,20%) 2rem;align-items:center;gap:1rem;padding:clamp(.85rem,2.15vw,1.45rem) clamp(.55rem,2vw,1.45rem);}
+.project summary::-webkit-details-marker{display:none}
+.project[open] summary{background:#ededed;color:var(--ink)}
+.project summary:focus-visible{outline-offset:-3px}
+.project-name{font:700 clamp(1.1rem,3.8vw,2.35rem)/1.14 var(--display);overflow-wrap:anywhere;letter-spacing:-.035em}
+.category{font-size:.83rem;color:var(--muted)}
+.expand{position:relative;width:2rem;height:2rem;border:1px solid #a7a7a7;border-radius:50%}
+.expand::before,.expand::after{content:"";position:absolute;inset:50% auto auto 50%;background:currentColor;width:.75rem;height:1px;translate:-50% -50%}
+.expand::after{rotate:90deg;transition:rotate .31s cubic-bezier(.22,.72,.2,1)}
+.project[open] .expand::after{rotate:0deg}
+.project-body{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(1rem,5vw,5rem);padding:clamp(1rem,3vw,2rem) clamp(.7rem,2vw,1.5rem) clamp(1.3rem,3vw,2.25rem);background:#f2f2f2}
+.project[open] .project-body{animation:unfold .32s cubic-bezier(.2,.8,.2,1) both}
+@supports selector(details::details-content) and (interpolate-size: allow-keywords){
+ .project::details-content{block-size:0;overflow:clip;opacity:0;interpolate-size:allow-keywords;transition:block-size .44s cubic-bezier(.22,.72,.2,1),opacity .32s ease,content-visibility .44s allow-discrete}
+ .project[open]::details-content{block-size:auto;opacity:1}
+ .project[open] .project-body{animation:none}
+}
+
+
+.opening{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:#fff;color:#111;overflow:hidden}
+.opening[hidden]{display:none}
+
+.opening strong{font:700 clamp(3rem,9vw,8rem)/1.24 var(--display);letter-spacing:-.07em;padding-right:.07em}
+.opening span{display:inline-block}
+
+:root{--ease:cubic-bezier(.22,.74,.28,1)}
+.nav a,.text-link,#open-case{position:relative}
+.nav a::after,.text-link::after,#open-case::after{
+ content:"";position:absolute;inset:auto 0 calc(50% - .87em);height:1px;background:currentColor;
+ transform:scaleX(0);transform-origin:right;transition:transform .34s var(--ease);pointer-events:none
+}
+.nav a::after{inset-inline:var(--pad,1rem)}
+.text-link::after,#open-case::after{right:calc(18px + .65rem)}
+.arrow{transition:transform .36s var(--ease)}
+.primary,.carousel-nav button,.expand,.project summary,#language,.mark{
+ transition:background-color .32s var(--ease),color .32s var(--ease),border-color .32s var(--ease),box-shadow .32s var(--ease)
+}
+.project[open] .expand{background:#191919;color:white;border-color:#191919}
+@media(hover:hover) and (pointer:fine){
+ .nav a:hover::after,.text-link:hover::after,#open-case:hover::after{transform:scaleX(1);transform-origin:left}
+ .primary:hover{background:#343434;box-shadow:inset 0 0 0 1px #ffffff18}
+ .wordmark:hover .mark{box-shadow:.12rem .11rem 0 #888}
+ .carousel-nav button:hover,#language[aria-expanded=false]:hover{background:#f0f0f0;border-color:#bbb}
+ #previous-card:hover .arrow{transform:translateX(-2px)}
+ #next-card:hover .arrow{transform:translateX(2px)}
+ a:hover .out{transform:translate(1.5px,-1.5px)}
+ a:hover .down{transform:translateY(2px)}
+ .project:not([open]) summary:hover{background:#f2f2f2}
+ .project:not([open]) summary:hover .expand{background:#fff;border-color:#444}
+ #language-list button:hover{background:#eee}
+}
+.primary:active{background:#050505}
+.carousel-nav button:active,#language[aria-expanded=false]:active{background:#ddd}
+@media(prefers-reduced-motion:reduce){.arrow{transition-duration:.22s}a:hover .arrow,.carousel-nav button:hover .arrow{transform:none!important}}
+@keyframes unfold{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+.project-body h3{font:700 clamp(1.05rem,2.3vw,1.65rem)/1.2 var(--display);margin-bottom:.55rem}
+.project-body p{color:var(--muted);max-width:58ch}
+.stack{padding:0;margin:0 0 .45rem;display:flex;gap:.38rem;flex-wrap:wrap;list-style:none}
+.stack li{border:1px solid #a6a6a6;border-radius:999px;padding:.16rem .6rem;font-size:.78rem}
+.project-body .text-link{color:var(--accent)}
+footer{background:#f0f0f0;border-top:1px solid var(--line);padding-block:clamp(2rem,6vw,4.5rem)}
+.footer-grid{display:flex;justify-content:space-between;align-items:center;gap:1.25rem;flex-wrap:wrap}
+.footer-grid p{margin-top:.65rem;color:var(--muted)}
+.footer-grid .actions{margin:0}
+@media(max-width:850px){.hero{grid-template-columns:1fr;min-height:0;gap:2.1rem}.visual{max-width:680px;width:100%}.hero-copy h1{max-width:12ch}}
+@media(max-width:520px){.bar{min-height:65px;flex-wrap:wrap;gap:.35rem .8rem;padding:.65rem 0}.nav{gap:.7rem}.nav a{font-size:.78rem}.wordmark{font-size:1rem}.mark{width:1rem;height:1rem}.hero{padding-block:2.5rem 3.2rem}.section-head{align-items:start;flex-direction:column;gap:.35rem}.project summary{grid-template-columns:1fr 2rem;gap:.2rem .65rem}.category{grid-row:2}.expand{grid-column:2;grid-row:1 / 3}.project-body{grid-template-columns:1fr}.visual{min-height:335px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-
-<!-- SVG SYMBOLS DEFINITION -->
-<svg style="display:none;" xmlns="http://www.w3.org/2000/svg">
-  <symbol id="icon-tg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>
-  </symbol>
-  <symbol id="icon-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-  </symbol>
-  <symbol id="icon-github" viewBox="0 0 24 24" fill="currentColor">
-    <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
-  </symbol>
-  <symbol id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
-  </symbol>
-  <symbol id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
-  </symbol>
-  <symbol id="icon-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
-  </symbol>
-  <symbol id="icon-cpu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/>
-  </symbol>
-  <symbol id="icon-bot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/>
-  </symbol>
-  <symbol id="icon-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
-  </symbol>
-  <symbol id="icon-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>
-  </symbol>
-  <symbol id="icon-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
-  </symbol>
-  <symbol id="icon-gem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/>
-  </symbol>
-  <symbol id="icon-terminal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/>
-  </symbol>
-  <symbol id="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <polyline points="20 6 9 17 4 12"/>
-  </symbol>
-  <symbol id="icon-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-    <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
-  </symbol>
-</svg>
-
-<!-- WELCOME GREETING MODAL (TEXT ONLY, ALWAYS ON ENTRY) -->
-<div id="welcome-modal" class="welcome-overlay" role="dialog" aria-modal="true" aria-label="Welcome">
-  <div class="welcome-backdrop"></div>
-  <div class="welcome-card">
-    <div class="welcome-badge">
-      <svg class="welcome-icon-spin" width="34" height="34" viewBox="0 0 40 40" fill="none">
-        <circle cx="20" cy="20" r="17" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" stroke-dasharray="4 4"/>
-        <circle cx="20" cy="20" r="11" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
-        <polygon points="20 13 25 24 15 24" fill="rgba(255,255,255,0.85)"/>
-      </svg>
-    </div>
-    <h2 class="welcome-title" data-i18n="welcomeTitle">Hey! Welcome</h2>
-    <p class="welcome-desc" data-i18n="welcomeDesc">Building fast backend solutions, Telegram bots, and automation.</p>
-    <div class="welcome-actions">
-      <button id="welcome-enter-btn" class="welcome-btn" type="button">
-        <span data-i18n="welcomeBtn">Enter Portfolio</span>
-        <svg class="icon-arrow-slide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="5" y1="12" x2="19" y2="12"></line>
-          <polyline points="12 5 19 12 12 19"></polyline>
-        </svg>
-      </button>
-    </div>
-    <div class="welcome-hint" data-i18n="welcomeHint">Press Enter, Space or click anywhere to explore</div>
-  </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="icon-down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol><symbol id="icon-out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol><symbol id="icon-back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol><symbol id="icon-forward" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol></svg>
+<div class="opening" hidden aria-hidden="true"><strong></strong></div>
+<a class="skip" href="#main" data-text="skip"></a>
+<header><div class="wrap bar">
+<a class="wordmark" href="#main"><span class="mark" aria-hidden="true"></span>txltedxgod</a>
+<nav class="nav" data-aria="nav">
+<div class="nav-links"><a href="#projects" data-text="work"></a>
+<a href="#contact" data-text="contact"></a>
 </div>
-
-<!-- NAVBAR -->
-<nav class="nav">
-  <a class="brand" href="#top">
-    <div class="brand-badge">
-      <svg width="18" height="18"><use href="#icon-code"/></svg>
-    </div>
-    <span>txltedxgod</span>
-  </a>
-
-  <div class="nav-controls">
-    <div class="lang-switch" role="group" aria-label="Language">
-      <button data-lang="en" class="lang-btn active">EN</button>
-      <button data-lang="uk" class="lang-btn">УК</button>
-    </div>
-    <button id="theme-btn" class="theme-btn" type="button" aria-label="Toggle Theme">
-      <svg width="18" height="18" id="theme-icon"><use href="#icon-sun"/></svg>
-    </button>
-  </div>
+<div class="language">
+<button type="button" id="language" aria-controls="language-list" aria-expanded="false">EN</button>
+<div id="language-list" inert>
+<button type="button" data-lang="en" lang="en">English</button>
+<button type="button" data-lang="uk" lang="uk">Українська</button>
+<button type="button" data-lang="ru" lang="ru">Русский</button>
+</div>
+</div>
 </nav>
-
-<main id="top">
-
-    <!-- HERO SECTION -->
-  <section class="hero">
-    <div class="console-badge">
-      <div class="console-badge-dots" aria-hidden="true">
-        <span class="c-dot"></span>
-        <span class="c-dot"></span>
-        <span class="c-dot"></span>
-      </div>
-      <div class="console-badge-line">
-        <span class="console-badge-prompt">txltedxgod@systems:~$</span>
-        <span class="console-badge-cmd">whoami</span>
-        <span class="console-badge-arrow">&rarr;</span>
-        <span id="role-typer" class="console-badge-text">Software &amp; Systems Engineer</span><span class="console-cursor">█</span>
-      </div>
-    </div>
-
-    <h1 data-i18n="heroTitle">Architecting Resilient &amp; High-Throughput Systems</h1>
-    <p data-i18n="heroSub">Software engineer building high-concurrency backends, distributed pipelines, Telegram bot ecosystems, and production AI platforms. Zero bloat, maximum performance.</p>
-
-    <div class="cta-group">
-      <a class="btn primary" href="https://t.me/seocry" target="_blank" rel="noopener">
-        <svg class="icon-tg-anim" width="18" height="18"><use href="#icon-tg"/></svg>
-        <span data-i18n="ctaTg">Telegram @seocry</span>
-      </a>
-      <a class="btn secondary" href="mailto:seidoutakidzava@gmail.com">
-        <svg width="18" height="18"><use href="#icon-mail"/></svg>
-        <span data-i18n="ctaMail">Email Me</span>
-      </a>
-      <a class="btn secondary" href="https://github.com/txltedxgod" target="_blank" rel="noopener">
-        <svg width="18" height="18"><use href="#icon-github"/></svg>
-        <span>GitHub (70+ Repos)</span>
-      </a>
-    </div>
-  </section>
-
-  <!-- STATS BAR -->
-  <section class="stats-grid">
-    <div class="stat-card">
-      <div class="stat-num">70+</div>
-      <div class="stat-label" data-i18n="statRepos">Open-Source Repositories</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-num">150k+</div>
-      <div class="stat-label" data-i18n="statQps">Peak QPS Capacity</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-num">99.9%</div>
-      <div class="stat-label" data-i18n="statUptime">Production Uptime</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-num">2.5+</div>
-      <div class="stat-label" data-i18n="statYears">Years of Development</div>
-    </div>
-  </section>
-
-  <!-- TECH STACK (MONOCHROME GLOW) -->
-  <section>
-    <div class="section-header">
-      <div class="section-icon"><svg width="18" height="18"><use href="#icon-cpu"/></svg></div>
-      <h2 class="section-title" data-i18n="stackH">Core Technologies</h2>
-    </div>
-    <div class="chips-grid">
-      <span class="tech-chip"><span class="tech-dot"></span>Rust</span>
-      <span class="tech-chip"><span class="tech-dot"></span>Go</span>
-      <span class="tech-chip"><span class="tech-dot"></span>Modern C++17</span>
-      <span class="tech-chip"><span class="tech-dot"></span>Python 3.12</span>
-      <span class="tech-chip"><span class="tech-dot"></span>C# (.NET 10)</span>
-      <span class="tech-chip"><span class="tech-dot"></span>TypeScript</span>
-      <span class="tech-chip"><span class="tech-dot"></span>FastAPI</span>
-      <span class="tech-chip"><span class="tech-dot"></span>aiogram 3</span>
-      <span class="tech-chip"><span class="tech-dot"></span>PostgreSQL &amp; pgvector</span>
-      <span class="tech-chip"><span class="tech-dot"></span>Redis</span>
-      <span class="tech-chip"><span class="tech-dot"></span>Docker &amp; Compose</span>
-      <span class="tech-chip"><span class="tech-dot"></span>Kubernetes</span>
-      <span class="tech-chip"><span class="tech-dot"></span>Telegram Mini Apps (TMA)</span>
-      <span class="tech-chip"><span class="tech-dot"></span>PyTorch &amp; RAG (RRF)</span>
-      <span class="tech-chip"><span class="tech-dot"></span>Linux Hardening</span>
-    </div>
-  </section>
-
-  <!-- FLAGSHIP PROJECTS -->
-  <section>
-    <div class="section-header">
-      <div class="section-icon"><svg width="18" height="18"><use href="#icon-terminal"/></svg></div>
-      <h2 class="section-title" data-i18n="projH">Featured Open-Source Repositories</h2>
-    </div>
-
-    <div class="projects-grid">
-
-      <!-- 1. zenith-gateway -->
-      <div class="project-card">
-        <div class="project-top">
-          <div class="project-badge-row">
-            <span class="project-tag">Cloud-Native &bull; Rust</span>
-            <svg width="18" height="18" fill="var(--text-muted)"><use href="#icon-bolt"/></svg>
-          </div>
-          <h3 class="project-title">zenith-gateway</h3>
-          <p class="project-desc" data-i18n="pZenithDesc">Ultra-fast asynchronous cloud-native API Gateway and WAF in Rust with dynamic rate limiting, token bucket algorithms, and JWT RBAC policies (150k+ QPS).</p>
-        </div>
-        <div>
-          <div class="project-stack">
-            <span class="stack-pill">Rust</span>
-            <span class="stack-pill">Tokio</span>
-            <span class="stack-pill">Axum</span>
-            <span class="stack-pill">Tower</span>
-          </div>
-          <div class="project-actions">
-            <a class="project-btn" href="https://github.com/txltedxgod/zenith-gateway" target="_blank" rel="noopener">
-              <svg width="15" height="15"><use href="#icon-github"/></svg>
-              <span data-i18n="viewRepo">View on GitHub</span>
-              <svg class="icon-arrow-slide" width="13" height="13"><use href="#icon-external"/></svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- 2. turbokv -->
-      <div class="project-card">
-        <div class="project-top">
-          <div class="project-badge-row">
-            <span class="project-tag">Storage Engine &bull; C++17</span>
-            <svg width="18" height="18" fill="var(--text-muted)"><use href="#icon-cpu"/></svg>
-          </div>
-          <h3 class="project-title">turbokv</h3>
-          <p class="project-desc" data-i18n="pTurbokvDesc">High-throughput in-memory key-value database with binary Write-Ahead Log (WAL), crash recovery guarantees, and low-latency custom TCP protocol.</p>
-        </div>
-        <div>
-          <div class="project-stack">
-            <span class="stack-pill">Modern C++17</span>
-            <span class="stack-pill">TCP Protocol</span>
-            <span class="stack-pill">Binary WAL</span>
-            <span class="stack-pill">POSIX</span>
-          </div>
-          <div class="project-actions">
-            <a class="project-btn" href="https://github.com/txltedxgod/turbokv" target="_blank" rel="noopener">
-              <svg width="15" height="15"><use href="#icon-github"/></svg>
-              <span data-i18n="viewRepo">View on GitHub</span>
-              <svg class="icon-arrow-slide" width="13" height="13"><use href="#icon-external"/></svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- 3. nexus-mq -->
-      <div class="project-card">
-        <div class="project-top">
-          <div class="project-badge-row">
-            <span class="project-tag">Distributed Broker &bull; Go</span>
-            <svg width="18" height="18" fill="var(--text-muted)"><use href="#icon-layers"/></svg>
-          </div>
-          <h3 class="project-title">nexus-mq</h3>
-          <p class="project-desc" data-i18n="pNexusDesc">Distributed commit-log message broker written in Go with consumer groups, automatic partition rebalancing, mmap zero-copy storage, and live web dashboard.</p>
-        </div>
-        <div>
-          <div class="project-stack">
-            <span class="stack-pill">Go 1.22</span>
-            <span class="stack-pill">gRPC</span>
-            <span class="stack-pill">mmap</span>
-            <span class="stack-pill">WebSocket</span>
-          </div>
-          <div class="project-actions">
-            <a class="project-btn" href="https://github.com/txltedxgod/nexus-mq" target="_blank" rel="noopener">
-              <svg width="15" height="15"><use href="#icon-github"/></svg>
-              <span data-i18n="viewRepo">View on GitHub</span>
-              <svg class="icon-arrow-slide" width="13" height="13"><use href="#icon-external"/></svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- 4. rag-fusion-engine -->
-      <div class="project-card">
-        <div class="project-top">
-          <div class="project-badge-row">
-            <span class="project-tag">AI &amp; Neural Search</span>
-            <svg width="18" height="18" fill="var(--text-muted)"><use href="#icon-bot"/></svg>
-          </div>
-          <h3 class="project-title">rag-fusion-engine</h3>
-          <p class="project-desc" data-i18n="pRagDesc">Next-generation RAG engine with Reciprocal Rank Fusion (RRF), multi-query generation, cross-encoder reranking, and semantic vector deduplication.</p>
-        </div>
-        <div>
-          <div class="project-stack">
-            <span class="stack-pill">Python 3.12</span>
-            <span class="stack-pill">FastAPI</span>
-            <span class="stack-pill">NumPy</span>
-            <span class="stack-pill">Docker</span>
-          </div>
-          <div class="project-actions">
-            <a class="project-btn" href="https://github.com/txltedxgod/rag-fusion-engine" target="_blank" rel="noopener">
-              <svg width="15" height="15"><use href="#icon-github"/></svg>
-              <span data-i18n="viewRepo">View on GitHub</span>
-              <svg class="icon-arrow-slide" width="13" height="13"><use href="#icon-external"/></svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- 5. tma-portfolio-suite -->
-      <div class="project-card">
-        <div class="project-top">
-          <div class="project-badge-row">
-            <span class="project-tag live">Web3 TMA Suite</span>
-            <svg width="18" height="18" fill="var(--text-muted)"><use href="#icon-gem"/></svg>
-          </div>
-          <h3 class="project-title">tma-portfolio-suite</h3>
-          <p class="project-desc" data-i18n="pTmaDesc">Suite of 7 Telegram Mini Apps: WebApp SDK (haptic feedback, themes), CryptoBot &amp; xRocket checkouts, and TON Connect wallet integration.</p>
-        </div>
-        <div>
-          <div class="project-stack">
-            <span class="stack-pill">Telegram WebApp SDK</span>
-            <span class="stack-pill">Web3 Payments</span>
-            <span class="stack-pill">TON Connect</span>
-          </div>
-          <div class="project-actions">
-            <a class="project-btn" href="https://github.com/txltedxgod/tma-portfolio-suite" target="_blank" rel="noopener">
-              <svg width="15" height="15"><use href="#icon-github"/></svg>
-              <span data-i18n="viewRepo">View on GitHub</span>
-              <svg class="icon-arrow-slide" width="13" height="13"><use href="#icon-external"/></svg>
-            </a>
-            <a class="project-btn sub" href="https://txltedxgod.github.io/tma-portfolio-suite/" target="_blank" rel="noopener">
-              <span data-i18n="liveDemo">Live Demo</span>
-              <svg class="icon-arrow-slide" width="13" height="13"><use href="#icon-external"/></svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- 6. telegram-store-bot -->
-      <div class="project-card">
-        <div class="project-top">
-          <div class="project-badge-row">
-            <span class="project-tag live">Production Bot</span>
-            <svg width="18" height="18" fill="var(--text-muted)"><use href="#icon-bot"/></svg>
-          </div>
-          <h3 class="project-title">telegram-store-bot</h3>
-          <p class="project-desc" data-i18n="pStoreDesc">Full-featured e-commerce store bot on aiogram 3: interactive product catalog, cart manager, FSM checkout flow, promo codes, referral tiers, and admin console.</p>
-        </div>
-        <div>
-          <div class="project-stack">
-            <span class="stack-pill">aiogram 3</span>
-            <span class="stack-pill">PostgreSQL</span>
-            <span class="stack-pill">SQLAlchemy</span>
-            <span class="stack-pill">Docker</span>
-          </div>
-          <div class="project-actions">
-            <a class="project-btn" href="https://github.com/txltedxgod/telegram-store-bot" target="_blank" rel="noopener">
-              <svg width="15" height="15"><use href="#icon-github"/></svg>
-              <span data-i18n="viewRepo">View on GitHub</span>
-              <svg class="icon-arrow-slide" width="13" height="13"><use href="#icon-external"/></svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- INTERACTIVE TERMINAL -->
-  <section>
-    <div class="section-header">
-      <div class="section-icon"><svg width="18" height="18"><use href="#icon-terminal"/></svg></div>
-      <h2 class="section-title" data-i18n="termH">Interactive Console</h2>
-    </div>
-
-    <div class="terminal-window">
-      <div class="terminal-header">
-        <div class="terminal-dots">
-          <span class="terminal-dot close"></span>
-          <span class="terminal-dot min"></span>
-          <span class="terminal-dot max"></span>
-        </div>
-        <div class="terminal-tab">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-          <span>txltedxgod@zenith ~ zsh</span>
-        </div>
-        <div class="terminal-session">
-          <span class="term-status-dot"></span>
-          <span>tty1</span>
-        </div>
-      </div>
-
-      <div class="terminal-body" id="term-body">
-        <div class="terminal-output" id="term-initial">
-          <span class="term-dim">txltedxgod workstation (x86_64-linux-gnu, zsh 5.9)</span>
-Type <span class="term-hl">help</span> to view available commands, or click shortcuts below.
-        </div>
-      </div>
-
-      <div class="terminal-pills-bar">
-        <span class="term-pill-hint">Commands:</span>
-        <button type="button" class="term-pill-btn" data-cmd="whoami">whoami</button>
-        <button type="button" class="term-pill-btn" data-cmd="projects">projects</button>
-        <button type="button" class="term-pill-btn" data-cmd="skills">skills</button>
-        <button type="button" class="term-pill-btn" data-cmd="benchmarks">benchmarks</button>
-        <button type="button" class="term-pill-btn" data-cmd="neofetch">neofetch</button>
-        <button type="button" class="term-pill-btn" data-cmd="contact">contact</button>
-        <button type="button" class="term-pill-btn" data-cmd="clear">clear</button>
-      </div>
-
-      <form class="terminal-input-bar" id="term-form">
-        <span class="term-input-prompt">
-          <span class="term-prompt-user">txltedxgod</span><span class="term-prompt-at">@</span><span class="term-prompt-host">zenith</span><span class="term-prompt-colon">:</span><span class="term-prompt-path">~</span><span class="term-prompt-dollar">$</span>
-        </span>
-        <input type="text" id="term-input" class="term-input" placeholder="type 'help' or any command..." autocomplete="off" spellcheck="false" />
-        <button type="submit" class="term-enter-btn" title="Run command" aria-label="Execute">
-          <kbd class="term-enter-kbd">↵ Enter</kbd>
-        </button>
-      </form>
-    </div>
-  </section>
-
-  <!-- ENGINEERING CAPABILITIES -->
-  <section>
-    <div class="section-header">
-      <div class="section-icon"><svg width="18" height="18"><use href="#icon-code"/></svg></div>
-      <h2 class="section-title" data-i18n="pillarsH">Engineering Capabilities</h2>
-    </div>
-
-    <div class="strengths-grid">
-      <div class="strength-card">
-        <div class="strength-icon"><svg width="22" height="22"><use href="#icon-bot"/></svg></div>
-        <h3 class="strength-title" data-i18n="pill1H">Production Telegram Bots</h3>
-        <p class="strength-desc" data-i18n="pill1P">Full-cycle bots on aiogram 3: e-commerce catalogs, FSM state machines, financial monitors, Dockerized and deployed with automated recovery.</p>
-      </div>
-
-      <div class="strength-card">
-        <div class="strength-icon"><svg width="22" height="22"><use href="#icon-cpu"/></svg></div>
-        <h3 class="strength-title" data-i18n="pill2H">High-Performance APIs</h3>
-        <p class="strength-desc" data-i18n="pill2P">Low-latency REST &amp; gRPC services built with Rust Axum, Go, and FastAPI. Strict type validation, connection pooling, and sub-millisecond execution.</p>
-      </div>
-
-      <div class="strength-card">
-        <div class="strength-icon"><svg width="22" height="22"><use href="#icon-cloud"/></svg></div>
-        <h3 class="strength-title" data-i18n="pill3H">Cloud &amp; Microservices</h3>
-        <p class="strength-desc" data-i18n="pill3P">Docker multi-stage builds, Kubernetes controllers, GCP Cloud Run, and production Terraform infrastructure with zero-downtime CI/CD workflows.</p>
-      </div>
-
-      <div class="strength-card">
-        <div class="strength-icon"><svg width="22" height="22"><use href="#icon-bolt"/></svg></div>
-        <h3 class="strength-title" data-i18n="pill4H">Autonomous Automation</h3>
-        <p class="strength-desc" data-i18n="pill4P">Self-healing worker daemons, headless scraper meshes, automated reporting, and background sync engines designed to run 24/7 without intervention.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT & SCOPE -->
-  <section class="contact-box">
-    <div class="contact-pill">
-      <svg width="14" height="14"><use href="#icon-check"/></svg>
-      <span>CURRENTLY AVAILABLE FOR PROJECTS</span>
-    </div>
-    <h2 data-i18n="contactH">Ready to Build Something Solid?</h2>
-    <p data-i18n="contactP">Available for backend development, Telegram bots &amp; Mini Apps, automation systems, and architectural consulting. Direct communication, zero bureaucracy.</p>
-
-    <div class="cta-group">
-      <a class="btn primary" href="https://t.me/seocry" target="_blank" rel="noopener">
-        <svg class="icon-tg-anim" width="18" height="18"><use href="#icon-tg"/></svg>
-        <span>Telegram @seocry</span>
-      </a>
-      <a class="btn secondary" href="mailto:seidoutakidzava@gmail.com">
-        <svg width="18" height="18"><use href="#icon-mail"/></svg>
-        <span>seidoutakidzava@gmail.com</span>
-      </a>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer>
-    <div>
-      <span>&copy; 2026 txltedxgod</span>
-    </div>
-
-  </footer>
-
+</div></header>
+<main id="main">
+<section class="wrap hero" aria-labelledby="headline">
+<div class="hero-copy">
+<p class="role" data-text="role"></p>
+<h1 id="headline"><span data-text="headlineFirst"></span><span data-text="headlineLast"></span></h1>
+<p class="intro" data-text="intro"></p>
+<div class="actions"><a class="primary" href="#projects"><span data-text="see"></span> <svg class="arrow down" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-down"/></svg></a><a class="text-link" href="https://github.com/txltedxgod">GitHub <svg class="arrow out" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a></div>
+</div>
+<section class="visual" aria-labelledby="diagram-title">
+<div class="visual-head"><div><span data-text="diagram"></span><strong id="diagram-title" aria-live="polite"></strong></div></div>
+<div class="traffic"></div>
+<div class="visual-foot"><div class="carousel-nav" role="group" data-aria="modes"><button type="button" id="previous-card" data-aria="previous"><svg class="arrow back" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-back"/></svg></button><button type="button" id="next-card" data-aria="next"><svg class="arrow forward" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-forward"/></svg></button></div><a id="open-case"><span data-text="details"></span><svg class="arrow down" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-down"/></svg></a></div>
+</section>
+</section>
+<section class="wrap work" id="projects" aria-labelledby="work-title">
+<div class="section-head"><div><h2 id="work-title" data-text="selected"></h2><p data-text="workIntro"></p></div><a class="text-link" href="https://github.com/txltedxgod?tab=repositories"><span data-text="all"></span> <svg class="arrow out" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a></div>
+<div class="project-list"></div>
+</section>
 </main>
-
-<!-- SCRIPT: I18N, THEME, TERMINAL & WELCOME GREETING -->
+<footer id="contact"><div class="wrap footer-grid"><div><h2 data-text="contactTitle"></h2><p data-text="contactIntro"></p></div><div class="actions"><a class="primary" href="mailto:dev@prosefy.me">dev@prosefy.me <svg class="arrow out" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a><a class="text-link" href="https://t.me/seocry">Telegram <svg class="arrow out" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a><a class="text-link" href="https://github.com/txltedxgod">GitHub <svg class="arrow out" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a></div></div></footer>
 <script>
-const dict = {
-  en: {
-    welcomeTitle: "Hey! Welcome",
-    welcomeDesc: "Building fast backend solutions, Telegram bots, and automation.",
-    welcomeBtn: "Enter Portfolio",
-    welcomeHint: "Press Enter, Space or click anywhere to explore",
-    heroTitle: "Architecting Resilient & High-Throughput Systems",
-    heroSub: "Software engineer building high-concurrency backends, distributed pipelines, Telegram bot ecosystems, and production AI platforms. Zero bloat, maximum performance.",
-    ctaTg: "Telegram @seocry",
-    ctaMail: "Email Me",
-    statRepos: "Open-Source Repositories",
-    statQps: "Peak QPS Capacity",
-    statUptime: "Production Uptime",
-    statYears: "Years of Development",
-    stackH: "Core Technologies",
-    projH: "Featured Open-Source Repositories",
-    pZenithDesc: "Ultra-fast asynchronous cloud-native API Gateway and WAF in Rust with dynamic rate limiting, token bucket algorithms, and JWT RBAC policies (150k+ QPS).",
-    pTurbokvDesc: "High-throughput in-memory key-value database with binary Write-Ahead Log (WAL), crash recovery guarantees, and low-latency custom TCP protocol.",
-    pNexusDesc: "Distributed commit-log message broker written in Go with consumer groups, automatic partition rebalancing, mmap zero-copy storage, and live web dashboard.",
-    pRagDesc: "Next-generation RAG engine with Reciprocal Rank Fusion (RRF), multi-query generation, cross-encoder reranking, and semantic vector deduplication.",
-    pTmaDesc: "Suite of 7 Telegram Mini Apps: WebApp SDK (haptic feedback, themes), CryptoBot & xRocket checkouts, and TON Connect wallet integration.",
-    pStoreDesc: "Full-featured e-commerce store bot on aiogram 3: interactive product catalog, cart manager, FSM checkout flow, promo codes, referral tiers, and admin console.",
-    viewRepo: "View on GitHub",
-    liveDemo: "Live Demo",
-    pillarsH: "Engineering Capabilities",
-    pill1H: "Production Telegram Bots",
-    pill1P: "Full-cycle bots on aiogram 3: e-commerce catalogs, FSM state machines, financial monitors, Dockerized and deployed with automated recovery.",
-    pill2H: "High-Performance APIs",
-    pill2P: "Low-latency REST & gRPC services built with Rust Axum, Go, and FastAPI. Strict type validation, connection pooling, and sub-millisecond execution.",
-    pill3H: "Cloud & Microservices",
-    pill3P: "Docker multi-stage builds, Kubernetes controllers, GCP Cloud Run, and production Terraform infrastructure with zero-downtime CI/CD workflows.",
-    pill4H: "Autonomous Automation",
-    pill4P: "Self-healing worker daemons, headless scraper meshes, automated reporting, and background sync engines designed to run 24/7 without intervention.",
-    contactH: "Ready to Build Something Solid?",
-    contactP: "Available for backend development, Telegram bots & Mini Apps, automation systems, and architectural consulting. Direct communication, zero bureaucracy.",
-    termH: "Interactive Console",
-  },
-  uk: {
-    welcomeTitle: "Привіт! Радий бачити",
-    welcomeDesc: "Розробляю швидкі бекенд-рішення, Telegram-ботів та автоматизацію.",
-    welcomeBtn: "Увійти в портфоліо",
-    welcomeHint: "Натисніть Enter, Пробіл або клікніть будь-де",
-    heroTitle: "Проєктування відмовостійких та високонавантажених систем",
-    heroSub: "Інженер програмного забезпечення: високонавантажений бекенд, розподілені системи, екосистеми Telegram-ботів та AI-платформи. Чистий код, максимальна продуктивність.",
-    ctaTg: "Telegram @seocry",
-    ctaMail: "Написати на пошту",
-    statRepos: "Відкритих репозиторіїв",
-    statQps: "Пікова пропускна здатність",
-    statUptime: "Аптайм у продакшені",
-    statYears: "Років розробки",
-    stackH: "Стек технологій",
-    projH: "Відкриті репозиторії та архітектури",
-    pZenithDesc: "Ультрашвидкий хмарний API Gateway & WAF на Rust із динамічним rate limiting, алгоритмами токен-бакетів та політиками JWT RBAC (150k+ QPS).",
-    pTurbokvDesc: "Високопродуктивна in-memory key-value база даних на C++17 з бінарним Write-Ahead Log (WAL), захистом від збоїв та низьколатентним TCP-протоколом.",
-    pNexusDesc: "Розподілений commit-log брокер повідомлень на Go з групами споживачів, авто-ребалансуванням, zero-copy сховищем mmap та панеллю моніторингу.",
-    pRagDesc: "RAG-рушій нового покоління з алгоритмом Reciprocal Rank Fusion (RRF), мульти-запитами, крос-енкодер переранжуванням та векторною дедуплікацією.",
-    pTmaDesc: "Комплекс із 7 Telegram Mini Apps: WebApp SDK (вібровідгук Haptic, теми), оплати через CryptoBot / xRocket та TON Connect.",
-    pStoreDesc: "Повнофункціональний бот-магазин на aiogram 3: інтерактивний каталог, кошик, FSM-оформлення, промокоди, реферальна програма та адмін-панель.",
-    viewRepo: "Переглянути на GitHub",
-    liveDemo: "Демо онлайн",
-    pillarsH: "Інженерні компетенції",
-    pill1H: "Telegram-боти для продакшену",
-    pill1P: "Повноцінні боти на aiogram 3: каталоги, FSM-сценарії, фінансові трекери, упаковані в Docker з авто-відновленням після збоїв.",
-    pill2H: "Високопродуктивні API",
-    pill2P: "Швидкі REST та gRPC сервіси на Rust Axum, Go та FastAPI. Сувора типізація, пул з'єднань і субмілісекундний відгук.",
-    pill3H: "Хмари та мікросервіси",
-    pill3P: "Оптимізовані Docker-образи, контролери Kubernetes, GCP Cloud Run та інфраструктура на Terraform із zero-downtime релізами.",
-    pill4H: "Автономна автоматизація",
-    pill4P: "Фонові демони, розподілені скрапери, регулярна звітність та сервіси синхронізації, що працюють цілодобово без втручання.",
-    contactH: "Потрібно створити надійне рішення?",
-    contactP: "Відкритий до розробки бекенду, Telegram-ботів та Mini Apps, систем автоматизації та архітектурного консалтингу. Прямий контакт, без зайвої бюрократії.",
-    termH: "Інтерактивна консоль",
-  },
+const copy = {
+ en: {skip:"Skip to content",nav:"Main navigation",work:"Projects",contact:"Contact",role:"Software & systems engineer",headlineFirst:"Software",headlineLast:"in motion.",intro:"I build backend infrastructure, AI retrieval systems and apps for Telegram.",see:"Explore projects",diagram:"Architecture preview",modes:"Choose an architecture",previous:"Previous card",next:"Next card",details:"View project",selected:"Selected projects",workIntro:"Open a project to see what it does and how it works.",all:"All repositories",contactTitle:"Get in touch",contactIntro:"For questions about my work and open-source projects.",repository:"View source",backend:"Infrastructure",ai:"Applied AI",apps:"Telegram"},
+ uk: {skip:"До основного вмісту",nav:"Головна навігація",work:"Проєкти",contact:"Контакти",role:"Розробник і системний інженер",headlineFirst:"Системи",headlineLast:"в русі.",intro:"Розробляю серверну інфраструктуру, пошукові AI-системи та застосунки для Telegram.",see:"Дивитися проєкти",diagram:"Схема архітектури",modes:"Вибір архітектури",previous:"Попередня картка",next:"Наступна картка",details:"До проєкту",selected:"Вибрані проєкти",workIntro:"Відкрий проєкт, щоб дізнатися, що він робить і як працює.",all:"Усі репозиторії",contactTitle:"На зв’язку",contactIntro:"Для запитань про мою роботу й відкриті проєкти.",repository:"Відкрити код",backend:"Інфраструктура",ai:"Прикладний AI",apps:"Telegram"},
+ ru: {skip:"К основному содержимому",nav:"Основная навигация",work:"Проекты",contact:"Контакты",role:"Разработчик и системный инженер",headlineFirst:"Системы",headlineLast:"в движении.",intro:"Разрабатываю серверную инфраструктуру, поисковые AI-системы и приложения для Telegram.",see:"Смотреть проекты",diagram:"Схема архитектуры",modes:"Выбор архитектуры",previous:"Предыдущая карточка",next:"Следующая карточка",details:"К проекту",selected:"Избранные проекты",workIntro:"Открой проект, чтобы узнать, что он делает и как устроен.",all:"Все репозитории",contactTitle:"На связи",contactIntro:"Для вопросов о моей работе и проектах с открытым кодом.",repository:"Открыть код",backend:"Инфраструктура",ai:"Прикладной AI",apps:"Telegram"}
 };
+const projects = [
+ ["zenith-gateway","backend",["Rust","Tokio","JWT"],["An API gateway with traffic controls","Routes requests asynchronously and applies rate limits and role-based JWT policies before forwarding traffic."],["API-шлюз із керуванням трафіком","Асинхронно маршрутизує запити, застосовує ліміти й перевіряє ролі в JWT перед передаванням трафіку."],["API-шлюз с управлением трафиком","Асинхронно маршрутизирует запросы, применяет лимиты и проверяет роли в JWT перед передачей трафика."]],
+ ["rag-fusion-engine","ai",["Python","Docker","RRF"],["Retrieval for RAG applications","Expands a query, combines search rankings with Reciprocal Rank Fusion, and reranks candidates with a cross-encoder."],["Пошук для RAG-застосунків","Розширює запит, об’єднує результати методом RRF і повторно оцінює кандидатів за допомогою cross-encoder."],["Поиск для RAG-приложений","Расширяет запрос, объединяет результаты методом RRF и повторно оценивает кандидатов с помощью cross-encoder."]],
+ ["turbokv","backend",["C++","TCP","WAL"],["An in-memory key-value store","Serves requests over TCP, expires keys with TTL, and records writes in a log for recovery."],["Сховище ключів і значень у пам’яті","Приймає запити через TCP, видаляє застарілі ключі за TTL і веде журнал для відновлення."],["Хранилище ключей и значений в памяти","Принимает запросы по TCP, удаляет просроченные ключи по TTL и ведёт журнал для восстановления."]],
+ ["nexus-mq","backend",["Go","gRPC","Consumer groups"],["An event streaming broker","Stores messages in a commit log and distributes consumption across groups. A dashboard shows live broker activity."],["Брокер потоків подій","Зберігає повідомлення в журналі й розподіляє обробку між групами споживачів. Панель показує поточну активність."],["Брокер потоков событий","Хранит сообщения в журнале и распределяет обработку между группами потребителей. На панели видна текущая активность."]],
+ ["llm-eval-guard","ai",["Python","LLM evaluation","PII"],["Checks for LLM inputs and outputs","Evaluates responses for hallucinations, detects prompt injection and masks personally identifiable information."],["Перевірки входів і відповідей LLM","Перевіряє відповіді на галюцинації, виявляє ін’єкції промптів і маскує персональні дані."],["Проверки входов и ответов LLM","Проверяет ответы на галлюцинации, обнаруживает промпт-инъекции и маскирует персональные данные."]],
+ ["gocache-proxy","backend",["Go","LRU","Prometheus"],["An HTTP caching reverse proxy","Keeps cached responses in memory with LRU eviction and exposes metrics for Prometheus."],["Зворотний HTTP-проксі з кешем","Зберігає відповіді в пам’яті, витісняє записи за LRU й надає метрики Prometheus."],["Обратный HTTP-прокси с кешем","Хранит ответы в памяти, вытесняет записи по LRU и предоставляет метрики Prometheus."]],
+ ["polyagent-core","ai",["DAG","Vector memory","Sandbox"],["A framework for agent workflows","Runs dependency graphs across agents and provides vector memory, sandboxed tools, and a workflow studio."],["Фреймворк для сценаріїв з агентами","Запускає графи залежностей між агентами, підтримує векторну пам’ять, ізоляцію інструментів і редактор сценаріїв."],["Фреймворк для сценариев с агентами","Запускает графы зависимостей между агентами, поддерживает векторную память, изоляцию инструментов и редактор сценариев."]],
+ ["tma-portfolio-suite","apps",["Telegram Mini Apps","WebApp SDK"],["Seven apps inside Telegram","A shared suite spans weather, quizzes, meditation, language practice, real estate and two crypto-focused tools."],["Сім застосунків у Telegram","У наборі є погода, вікторини, медитація, мовна практика, нерухомість і два інструменти для криптовалют."],["Семь приложений в Telegram","В наборе есть погода, викторины, медитация, языковая практика, недвижимость и два инструмента для криптовалют."]]
+];
+const visual = document.querySelector(".visual");
+const preference = matchMedia("(prefers-reduced-motion: reduce)");
+const picker = document.querySelector("#language");
+const projectList = document.querySelector(".project-list");
+const diagramLink = document.querySelector("#open-case");
+const navigation = document.querySelector(".carousel-nav");
+const previous = document.querySelector("#previous-card");
+const next = document.querySelector("#next-card");
+const traffic = visual.querySelector(".traffic");
 
-
-const roles = {
-  en: ["Software & Systems Engineer", "High-Concurrency Backend", "Telegram Bots & Mini Apps", "Distributed Architect"],
-  uk: ["Інженер розподілених систем", "Високонавантажений бекенд", "Telegram-боти та Mini Apps", "Системний архітектор"]
+const examples=[
+ ["GET /api/users",["WAF","✓"],["Rate limit","✓"],["Upstream","200 OK"]],
+ ["PostgreSQL query performance tuning",["Search","Dense + BM25+"],["Fusion","RRF"],["Rerank","Cross-encoder"]],
+ ['SET mykey "hello world" 60',["WAL","+OK"],["TTL","60 s"],["GET mykey",'"hello world"']]
+];
+const labels={
+ en:["Project demo","Search","Fusion","Rerank","Rate limit","Upstream"],
+ ru:["Как работает проект","Поиск","Объединение","Ранжирование","Лимит запросов","Ответ сервиса"],
+ uk:["Як працює проєкт","Пошук","Об’єднання","Ранжування","Ліміт запитів","Відповідь сервісу"]
 };
+let savedLanguage;
+try { savedLanguage = localStorage.getItem("portfolio-language"); } catch {}
+let language = Object.hasOwn(copy,savedLanguage) ? savedLanguage : "en";
+let mode = 0;
 
-// Language logic
-const langBtns = document.querySelectorAll('.lang-btn');
-const i18nEls = document.querySelectorAll('[data-i18n]');
+let touchStart = null;
+function element(tag, text, className) {
+ const node = document.createElement(tag);
+ if (text) node.textContent = text;
+ if (className) node.className = className;
+ return node;
+}
+for (const [slug, category, stack] of projects) {
+ const project = element("details", "", "project");
+ project.id = slug;
+ project.name = "portfolio-projects";
+ const summary = element("summary");
+ summary.append(element("span",slug,"project-name"),element("span","","category"));
+ const icon=element("span","","expand"); icon.setAttribute("aria-hidden","true"); summary.append(icon);
+ const body=element("div","","project-body");
+ const about=element("div");
+ about.append(element("h3"),element("p"));
+ const metadata=element("div");
+ const tags=element("ul","","stack");
+ tags.append(...stack.map(value=>element("li",value)));
+ const source=element("a","","text-link");
+ source.href="https://github.com/txltedxgod/"+slug;
+ metadata.append(tags,source);
+ body.append(about,metadata); project.append(summary,body); projectList.append(project);
+}
+function setLanguage(value) {
+ language = value;
+ document.querySelector(".wordmark").title=({ru:"Повторить заставку",uk:"Повторити заставку",en:"Replay intro"})[language];
+ picker.textContent = language==="uk"?"UA":language.toUpperCase();
+ for (const option of languageOptions) {
+  option.setAttribute("aria-pressed",String(option.dataset.lang===language));
+ }
+ document.documentElement.lang = language;
+ try { localStorage.setItem("portfolio-language",language); } catch {}
+ const words = copy[language];
+ document.querySelectorAll("[data-text]").forEach(node => { node.textContent=words[node.dataset.text]; });
+ document.querySelectorAll("[data-aria]").forEach(node => { node.ariaLabel=words[node.dataset.aria]; });
+ picker.ariaLabel = {en:"Language",uk:"Мова",ru:"Язык"}[language]+" · "+picker.textContent;
+ const translation = {en:3,uk:4,ru:5}[language];
+ for (const project of projects) {
+  const panel = document.getElementById(project[0]);
+  panel.querySelector(".category").textContent=words[project[1]];
+  panel.querySelector("h3").textContent=project[translation][0];
+  panel.querySelector("p").textContent=project[translation][1];
+  panel.querySelector("a").replaceChildren(words.repository,document.querySelector(".hero .out").cloneNode(true));
+ }
 
-function detectInitialLang() {
-  const saved = localStorage.getItem('lang');
-  if (saved && (saved === 'uk' || saved === 'en')) return saved;
-  const navLangs = navigator.languages || [navigator.language || navigator.userLanguage || ''];
-  for (const l of navLangs) {
-    if (!l) continue;
-    const clean = l.toLowerCase();
-    if (clean.startsWith('uk')) return 'uk';
-  }
-  return 'en';
+ setMode(mode);
 }
 
-let currentLang = detectInitialLang();
-
-function setLang(lang) {
-  if (lang !== 'uk' && lang !== 'en') lang = 'en';
-  currentLang = lang;
-  document.documentElement.lang = lang;
-  
-  i18nEls.forEach(el => {
-    const key = el.getAttribute('data-i18n');
-    if (dict[lang][key]) el.textContent = dict[lang][key];
-  });
-
-  langBtns.forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.lang === lang);
-  });
-
-  localStorage.setItem('lang', lang);
-  startTyper();
-  const termInit = document.getElementById('term-initial');
-  if (termInit && termBody && termBody.children.length === 1 && termData && termData[lang]) {
-    termInit.innerHTML = termData[lang].welcome;
-  }
+function playDemo(){
+ traffic.removeAttribute("data-running");
+ if(document.hidden || !opening.hidden) return;
+ const rect=visual.getBoundingClientRect();
+ if(rect.top>=innerHeight || rect.bottom<=0) return;
+ traffic.setAttribute("data-running","");
+ const skeleton=traffic.querySelector(".skeleton");
+ if(!skeleton || skeleton.dataset.started) return;
+ skeleton.dataset.started="yes";
+ const fade=skeleton.animate([{opacity:1},{opacity:0}],{delay:400,duration:320,fill:"forwards"});
+ fade.onfinish=()=>skeleton.remove();
+ traffic.querySelectorAll(".step").forEach((row,i)=>{
+  row.animate([{opacity:0,transform:"translateY(7px)"},{opacity:1,transform:"none"}],
+   {delay:570+i*380,duration:600,easing:easeOut,fill:"backwards"});
+  row.querySelector("b").animate([{opacity:0},{opacity:1}],{delay:830+i*380,duration:480,fill:"backwards"});
+ });
 }
+function setMode(value){
+ mode=value;
+ const name=projects[mode][0];
+ document.querySelector("#diagram-title").textContent=name;
+ diagramLink.href="#"+name;
+ const words=labels[language];
+ document.querySelector("[data-text=diagram]").textContent=words[0];
+ const [request,...steps]=examples[mode];
+ const rows=steps.map(([key,result],i)=>{
+  const row=element("div","","step");
+  row.style.setProperty("--offset",(i*1.65+.55)+"s");
+  row.append(element("span",words[labels.en.indexOf(key)]||key),element("b",result));
+  return row;
+ });
+ const skeleton=element("div","","skeleton");
+ skeleton.setAttribute("aria-hidden","true");
+ for(let i=0;i<4;i++) skeleton.append(element("i"));
+ traffic.removeAttribute("data-running");
+ traffic.replaceChildren(element("div",request,"command"),...rows,skeleton);
+ playDemo();
+}
+function advance(direction){
+ setMode((mode+direction+examples.length)%examples.length);
+ traffic.animate([{opacity:.55,transform:"translateX("+direction*8+"px)"},{opacity:1,transform:"none"}],
+ {duration:420,easing:easeOut});
+}
+function openHashProject(focus=false) {
+ const id=location.hash.slice(1);
+ const project=document.getElementById(id);
+ if (!project?.matches(".project")) return;
+ project.open=true;
+ if (focus) project.querySelector("summary").focus({preventScroll:true});
+}
+diagramLink.addEventListener("click",()=>{document.getElementById(projects[mode][0]).open=true;});
+window.addEventListener("hashchange",()=>openHashProject(true));
+previous.addEventListener("click",()=>advance(-1));
+next.addEventListener("click",()=>advance(1));
+navigation.addEventListener("keydown",event=>{
+ if (event.key!=="ArrowLeft" && event.key!=="ArrowRight") return;
+ event.preventDefault();
+ advance(event.key==="ArrowLeft"?-1:1);
+});
+visual.addEventListener("pointerdown",event=>{
+ if (event.pointerType!=="touch" || !event.isPrimary || event.target.closest("button,a")) return;
+ touchStart={id:event.pointerId,x:event.clientX,y:event.clientY};
+});
+visual.addEventListener("pointerup",event=>{
+ if (touchStart?.id!==event.pointerId) return;
+ const dx=event.clientX-touchStart.x;
+ const dy=event.clientY-touchStart.y;
+ touchStart=null;
+ if (Math.abs(dx)>48 && Math.abs(dx)>Math.abs(dy)*1.4) advance(dx<0?1:-1);
+});
+visual.addEventListener("pointercancel",()=>{touchStart=null;});
+const languageBox=picker.parentElement;
+const languageList=document.querySelector("#language-list");
+const languageOptions=[...languageList.querySelectorAll("button")];
+function showLanguages(open) {
+ picker.setAttribute("aria-expanded",String(open));
+ languageList.inert=!open;
+}
+picker.addEventListener("click",()=>showLanguages(languageList.inert));
+for (const option of languageOptions) {
+ option.addEventListener("click",()=>{
+  setLanguage(option.dataset.lang);
+  picker.focus({preventScroll:true});
+  showLanguages(false);
+ });
+}
+languageBox.addEventListener("keydown",event=>{
+ if (event.key==="Escape") {
+  picker.focus();
+  showLanguages(false);
+  return;
+ }
+ if (!["ArrowDown","ArrowUp","Home","End"].includes(event.key)) return;
+ event.preventDefault();
+ showLanguages(true);
+ const current=languageOptions.indexOf(document.activeElement);
+ const last=languageOptions.length-1;
+ let index=current+(event.key==="ArrowDown"?1:-1);
+ if (event.key==="Home" || index>last) index=0;
+ if (event.key==="End" || index<0) index=last;
+ languageOptions[index].focus();
+});
+document.addEventListener("pointerdown",event=>{
+ if (!languageBox.contains(event.target)) showLanguages(false);
+});
+languageBox.addEventListener("focusout",event=>{
+ if (!languageBox.contains(event.relatedTarget)) showLanguages(false);
+});
+const opening=document.querySelector(".opening");
+const effects=new Set();
+const easeOut="cubic-bezier(.18,.8,.22,1)";
+function reveal(node,from,delay,duration=740) {
+ const effect=node.animate([from,{opacity:1,transform:"none",...(from.clipPath ? {clipPath:"inset(-20% -20%)"} : {})}],
+  {duration,delay,easing:easeOut,fill:"backwards"});
+ effects.add(effect);
+ effect.onfinish=effect.oncancel=()=>effects.delete(effect);
+}
+let pendingEntrance=false;
+let fallback;
 
-langBtns.forEach(btn => {
-  btn.addEventListener('click', () => setLang(btn.dataset.lang));
+function startEntrance(){
+ finishEntrance();
+ opening.hidden=false;
+ traffic.removeAttribute("data-running");
+ if(document.hidden){pendingEntrance=true;return;}
+ fallback=setTimeout(finishEntrance,3100);
+ const quiet=preference.matches;
+ const title=opening.querySelector("strong");
+ const welcome={en:"Welcome",ru:"Привет",uk:"Вітаю"}[language];
+ title.replaceChildren(...Array.from(welcome,letter=>element("span",letter)));
+ Array.from(title.children).forEach((letter,i)=>{
+  reveal(letter,{opacity:0,transform:quiet?"none":"translateY(.32em)"},90+i*72,780);
+ });
+ title.animate([{opacity:1,transform:"none"},{opacity:0,transform:quiet?"none":"translateY(-14px)"}],
+  {delay:1510,duration:650,fill:"forwards",easing:"cubic-bezier(.45,0,.4,1)"});
+ const exit=opening.animate([{opacity:1},{opacity:0}],
+  {delay:1860,duration:640,easing:"ease-in-out",fill:"forwards"});
+ exit.onfinish=()=>{opening.hidden=true;clearTimeout(fallback);playDemo();};
+ const rise={opacity:0,transform:quiet?"none":"translateY(22px)"};
+ reveal(document.querySelector(".bar"),rise,1910);
+ reveal(document.querySelector(".role"),rise,1990);
+ document.querySelectorAll("h1 span").forEach((line,i)=>reveal(line,rise,2040+i*120,930));
+ reveal(document.querySelector(".intro"),rise,2270);
+ reveal(document.querySelector(".hero .actions"),rise,2380);
+ reveal(visual,rise,2030,940);
+}
+function finishEntrance(){
+ pendingEntrance=false;
+ clearTimeout(fallback);
+ opening.hidden=true;
+ for(const effect of opening.getAnimations({subtree:true})) effect.cancel();
+ for(const effect of effects) effect.cancel();
+}
+document.addEventListener("visibilitychange",()=>{
+ if(document.hidden && !opening.hidden){
+  finishEntrance();
+  pendingEntrance=true;
+ } else if(!document.hidden && pendingEntrance) startEntrance();
+});
+window.addEventListener("pageshow",event=>{if(event.persisted) startEntrance();});
+const brand=document.querySelector(".wordmark");
+brand.addEventListener("click",event=>{
+ if(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+ event.preventDefault();
+ window.scrollTo({top:0,behavior:"instant"});
+ startEntrance();
+});
+function skipIntro(){
+ if(!opening.hidden){finishEntrance();playDemo();}
+}
+opening.addEventListener("click",skipIntro);
+window.addEventListener("wheel",skipIntro,{passive:true});
+opening.addEventListener("touchmove",skipIntro,{passive:true});
+window.addEventListener("keydown",event=>{
+ if(!opening.hidden && ["Tab","Escape","Enter"," "].includes(event.key)) skipIntro();
+});
+opening.hidden=false;
+setLanguage(language);
+openHashProject();
+startEntrance();
+const demoObserver=new IntersectionObserver(playDemo);
+demoObserver.observe(visual);
+document.addEventListener("visibilitychange",playDemo);
+document.addEventListener("focusin",event=>{
+ for(const effect of effects) if(effect.effect.target.contains(event.target)) effect.cancel();
 });
 
-// Typewriter
-const typerEl = document.getElementById('role-typer');
-let roleIdx = 0, charIdx = 0, isDeleting = false, typerTimer = null;
-
-function typeTick() {
-  const list = roles[currentLang] || roles.en;
-  const currentRole = list[roleIdx % list.length];
-
-  if (isDeleting) {
-    charIdx--;
-  } else {
-    charIdx++;
-  }
-
-  if (typerEl) typerEl.textContent = currentRole.substring(0, charIdx);
-
-  let speed = isDeleting ? 35 : 75;
-
-  if (!isDeleting && charIdx === currentRole.length) {
-    speed = 2200;
-    isDeleting = true;
-  } else if (isDeleting && charIdx === 0) {
-    isDeleting = false;
-    roleIdx++;
-    speed = 400;
-  }
-
-  typerTimer = setTimeout(typeTick, speed);
-}
-
-function startTyper() {
-  if (typerTimer) clearTimeout(typerTimer);
-  roleIdx = 0; charIdx = 0; isDeleting = false;
-  typeTick();
-}
-
-// Theme logic
-const themeBtn = document.getElementById('theme-btn');
-const themeIcon = document.getElementById('theme-icon');
-
-function applyTheme(theme) {
-  document.documentElement.setAttribute('data-theme', theme);
-  localStorage.setItem('theme', theme);
-  if (themeIcon) {
-    themeIcon.innerHTML = `<use href="#icon-${theme === 'dark' ? 'sun' : 'moon'}"/>`;
-  }
-}
-
-const savedTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-applyTheme(savedTheme);
-
-themeBtn.addEventListener('click', () => {
-  const current = document.documentElement.getAttribute('data-theme');
-  applyTheme(current === 'dark' ? 'light' : 'dark');
+const sections=new IntersectionObserver(entries=>{
+ let order=0;
+ for(const entry of entries){
+  if(!entry.isIntersecting) continue;
+  sections.unobserve(entry.target);
+  if(!entry.target.animate || entry.target.matches(":focus-within,:target")) continue;
+  const delay=!opening.hidden ? 2100 : 0;
+  reveal(entry.target,{opacity:0,transform:"translateY(20px)"},delay+order++*115,920);
+ }
 });
-
-// === WELCOME GREETING CONTROLLER (ALWAYS ON ENTRY) ===
-const welcomeModal = document.getElementById('welcome-modal');
-const welcomeEnterBtn = document.getElementById('welcome-enter-btn');
-const welcomeBackdrop = document.querySelector('.welcome-backdrop');
-
-function dismissWelcome() {
-  if (!welcomeModal || welcomeModal.classList.contains('closing') || welcomeModal.classList.contains('closed')) return;
-  welcomeModal.classList.add('closing');
-  setTimeout(() => {
-    welcomeModal.classList.add('closed');
-  }, 450);
-}
-
-if (welcomeEnterBtn) welcomeEnterBtn.addEventListener('click', dismissWelcome);
-if (welcomeBackdrop) welcomeBackdrop.addEventListener('click', dismissWelcome);
-
-window.addEventListener('keydown', (e) => {
-  if (welcomeModal && !welcomeModal.classList.contains('closed')) {
-    if (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') {
-      dismissWelcome();
-    }
-  }
-});
-
-// Auto-advance after 8s if user just observes
-setTimeout(() => {
-  if (welcomeModal && !welcomeModal.classList.contains('closed')) {
-    dismissWelcome();
-  }
-}, 8000);
-
-// === INTERACTIVE TERMINAL ENGINE ===
-const termBody = document.getElementById('term-body');
-const termForm = document.getElementById('term-form');
-const termInput = document.getElementById('term-input');
-const termPills = document.querySelectorAll('.term-pill-btn');
-
-let cmdHistory = [];
-let historyIndex = -1;
-
-const termData = {
-  en: {
-    welcome: '<span class="term-dim">txltedxgod workstation (x86_64-linux-gnu, zsh 5.9)</span>\nType <span class="term-hl">help</span> to view available commands, or click shortcuts below.',
-    help: `Available commands:
-  <span class="term-hl">whoami</span>       - Engineer identity &amp; core focus
-  <span class="term-hl">benchmarks</span>   - High-concurrency metrics vs industry baselines
-  <span class="term-hl">skills</span>       - Systems &amp; language competence matrix
-  <span class="term-hl">projects</span>     - Production flagship open-source repositories
-  <span class="term-hl">neofetch</span>     - Edge host telemetry &amp; hardware specs
-  <span class="term-hl">contact</span>      - Direct Telegram &amp; Email (auto-copies @seocry)
-  <span class="term-hl">uptime</span>       - Service availability &amp; cluster stats
-  <span class="term-hl">clear</span>        - Flush terminal buffer`,
-    whoami: `<span class="term-hl">txltedxgod</span> • Software &amp; Systems Architect
-• Specialization : Low-latency distributed engines, async Rust/Go, and Telegram Mini Apps.
-• Engineering    : Zero-bloat, zero-compromise performance, event-driven pipelines.
-• Focus          : 150k+ QPS gateways, custom in-memory storage, production AI engines.
-• Telegram       : <a href="https://t.me/seocry" target="_blank" class="term-hl">@seocry</a>`,
-    benchmarks: `<table class="term-table">
-  <thead>
-    <tr><th>Engine / Target</th><th>Peak QPS</th><th>P99 Latency</th><th>Memory &amp; Notes</th></tr>
-  </thead>
-  <tbody>
-    <tr><td><span class="term-hl">zenith-gateway</span></td><td><span class="term-green">152,400 QPS</span></td><td>0.42 ms</td><td>Rust / Tokio / Zero-copy</td></tr>
-    <tr><td>nginx (baseline)</td><td>84,100 QPS</td><td>1.85 ms</td><td>C / Epoll reverse proxy</td></tr>
-    <tr><td><span class="term-hl">turbokv</span></td><td><span class="term-green">210,000 Ops/s</span></td><td>0.18 ms</td><td>C++17 / Binary WAL</td></tr>
-    <tr><td>redis (baseline)</td><td>115,000 Ops/s</td><td>0.89 ms</td><td>In-Memory AOF</td></tr>
-    <tr><td><span class="term-hl">nexus-mq</span></td><td><span class="term-green">480,000 Msg/s</span></td><td>0.65 ms</td><td>Go 1.22 / Zero-copy mmap</td></tr>
-    <tr><td><span class="term-hl">rag-fusion-engine</span></td><td><span class="term-green">2,400 QPS</span></td><td>42.0 ms</td><td>RRF + Cross-Encoder rerank</td></tr>
-  </tbody>
-</table>`,
-    skills: `• <span class="term-hl">Languages</span>   : Rust, Go 1.22, Modern C++17, Python 3.12, C# (.NET 10), TypeScript, SQL
-• <span class="term-hl">High-Load</span>   : Axum, Tokio, gRPC, Protobuf, Kafka (Transactional Outbox), Redis, pgvector
-• <span class="term-hl">Telegram</span>    : aiogram 3, TMA WebApp SDK, Web3 CryptoBot / xRocket, TON Connect
-• <span class="term-hl">Infra &amp; CI</span>   : Docker Multi-stage, Kubernetes, Linux Hardening, Prometheus / Grafana`,
-    projects: `Flagship Open-Source Repositories:
-1. <a href="https://github.com/txltedxgod/zenith-gateway" target="_blank" class="term-hl">zenith-gateway</a>      - Cloud-native API Gateway &amp; WAF in Rust (150k+ QPS)
-2. <a href="https://github.com/txltedxgod/turbokv" target="_blank" class="term-hl">turbokv</a>             - In-memory KV database with binary WAL in C++17
-3. <a href="https://github.com/txltedxgod/nexus-mq" target="_blank" class="term-hl">nexus-mq</a>            - Distributed commit-log message broker in Go
-4. <a href="https://github.com/txltedxgod/rag-fusion-engine" target="_blank" class="term-hl">rag-fusion-engine</a>   - Next-gen RAG with RRF &amp; cross-encoder in Python
-5. <a href="https://github.com/txltedxgod/tma-portfolio-suite" target="_blank" class="term-hl">tma-portfolio-suite</a> - Suite of 7 Telegram Mini Apps (Web3 &amp; TON Connect)
-6. <a href="https://github.com/txltedxgod/telegram-store-bot" target="_blank" class="term-hl">telegram-store-bot</a>  - Full-featured e-commerce shop bot on aiogram 3`,
-    neofetch: `  <span class="term-violet">/\_/\</span>      <span class="term-hl">OS</span>        : Hardened Edge Linux x86_64
- <span class="term-violet">( o.o )</span>     <span class="term-hl">Host</span>      : Zenith-Node-01 (Tokyo Edge)
-  <span class="term-violet">&gt; ^ &lt;</span>      <span class="term-hl">Kernel</span>    : 6.10.11-zenith-rt
-             <span class="term-hl">Uptime</span>    : 99.98% (Zero Downtime)
-             <span class="term-hl">Packages</span>  : 70+ open-source repos (txltedxgod)
-             <span class="term-hl">Shell</span>     : zsh 5.9 (monochrome-minimal)
-             <span class="term-hl">Terminal</span>  : Interactive WebAssembly / DOM
-             <span class="term-hl">Telegram</span>  : <a href="https://t.me/seocry" target="_blank" class="term-hl">@seocry</a>`,
-    contact: `Direct channels:
-• Telegram : <a href="https://t.me/seocry" target="_blank" class="term-hl">https://t.me/seocry</a> (@seocry)
-• Email    : <a href="mailto:seidoutakidzava@gmail.com" class="term-hl">seidoutakidzava@gmail.com</a>
-<span class="term-green">[Copied @seocry to clipboard]</span>`,
-    uptime: `<span class="term-green">UP 243 days, 14:22</span> | Load avg: 0.12, 0.08, 0.05 | Peak throughput: 152,400 req/s | Memory RSS: 18.4 MB`,
-    sudo: `<span class="term-violet">[GUARD ACTIVE]</span> Nice try. Kernel sandbox is strictly isolated. Root privileges denied.`
-  },
-  uk: {
-    welcome: '<span class="term-dim">txltedxgod workstation (x86_64-linux-gnu, zsh 5.9)</span>\nВведіть <span class="term-hl">help</span> для списку команд або скористайтеся підказками нижче.',
-    help: `Доступні команди:
-  <span class="term-hl">whoami</span>       - Профіль інженера та спеціалізація
-  <span class="term-hl">benchmarks</span>   - Заміри продуктивності та порівняння
-  <span class="term-hl">skills</span>       - Компетенції та технологічний стек
-  <span class="term-hl">projects</span>     - Відкриті флагманські репозиторії
-  <span class="term-hl">neofetch</span>     - Телеметрія вузла та системні характеристики
-  <span class="term-hl">contact</span>      - Контакти Telegram та пошта (авто-копіювання @seocry)
-  <span class="term-hl">uptime</span>       - Аптайм та статус сервісів
-  <span class="term-hl">clear</span>        - Очистити консоль`,
-    whoami: `<span class="term-hl">txltedxgod</span> • Інженер системного та серверного ПЗ
-• Спеціалізація : Розподілені системи з низькою затримкою, асинхронний Rust/Go, Telegram Mini Apps.
-• Філософія     : Максимальна продуктивність без зайвого оверхеду, стійкість до збоїв.
-• Фокус          : Шлюзи на 150k+ QPS, in-memory сховища даних, продакшен AI-пайплайни.
-• Telegram       : <a href="https://t.me/seocry" target="_blank" class="term-hl">@seocry</a>`,
-    benchmarks: `<table class="term-table">
-  <thead>
-    <tr><th>Система / Ціль</th><th>Піковий QPS</th><th>P99 Затримка</th><th>Пам'ять та примітки</th></tr>
-  </thead>
-  <tbody>
-    <tr><td><span class="term-hl">zenith-gateway</span></td><td><span class="term-green">152,400 QPS</span></td><td>0.42 ms</td><td>Rust / Tokio / Zero-copy</td></tr>
-    <tr><td>nginx (базовий)</td><td>84,100 QPS</td><td>1.85 ms</td><td>C / Epoll проксі</td></tr>
-    <tr><td><span class="term-hl">turbokv</span></td><td><span class="term-green">210,000 Ops/s</span></td><td>0.18 ms</td><td>C++17 / Бінарний WAL</td></tr>
-    <tr><td>redis (базовий)</td><td>115,000 Ops/s</td><td>0.89 ms</td><td>In-Memory AOF</td></tr>
-    <tr><td><span class="term-hl">nexus-mq</span></td><td><span class="term-green">480,000 Msg/s</span></td><td>0.65 ms</td><td>Go 1.22 / Zero-copy mmap</td></tr>
-    <tr><td><span class="term-hl">rag-fusion-engine</span></td><td><span class="term-green">2,400 QPS</span></td><td>42.0 ms</td><td>RRF + Cross-Encoder</td></tr>
-  </tbody>
-</table>`,
-    skills: `• <span class="term-hl">Мови</span>          : Rust, Go 1.22, Modern C++17, Python 3.12, C# (.NET 10), TypeScript, SQL
-• <span class="term-hl">High-Load</span>      : Axum, Tokio, gRPC, Protobuf, Kafka (Transactional Outbox), Redis, pgvector
-• <span class="term-hl">Telegram</span>       : aiogram 3, TMA WebApp SDK, Web3 CryptoBot / xRocket, TON Connect
-• <span class="term-hl">Інфраструктура</span> : Docker Multi-stage, Kubernetes, Linux Hardening, Prometheus / Grafana`,
-    projects: `Флагманські відкриті проєкти:
-1. <a href="https://github.com/txltedxgod/zenith-gateway" target="_blank" class="term-hl">zenith-gateway</a>      - Хмарний API Gateway &amp; WAF на Rust (150k+ QPS)
-2. <a href="https://github.com/txltedxgod/turbokv" target="_blank" class="term-hl">turbokv</a>             - In-memory KV база даних із бінарним WAL на C++17
-3. <a href="https://github.com/txltedxgod/nexus-mq" target="_blank" class="term-hl">nexus-mq</a>            - Розподілений commit-log брокер повідомлень на Go
-4. <a href="https://github.com/txltedxgod/rag-fusion-engine" target="_blank" class="term-hl">rag-fusion-engine</a>   - RAG-рушій з RRF та крос-енкодером на Python
-5. <a href="https://github.com/txltedxgod/tma-portfolio-suite" target="_blank" class="term-hl">tma-portfolio-suite</a> - Комплекс із 7 Telegram Mini Apps (Web3 та TON Connect)
-6. <a href="https://github.com/txltedxgod/telegram-store-bot" target="_blank" class="term-hl">telegram-store-bot</a>  - Магазин на aiogram 3 з каталогом та FSM`,
-    neofetch: `  <span class="term-violet">/\_/\</span>      <span class="term-hl">ОС</span>        : Hardened Edge Linux x86_64
- <span class="term-violet">( o.o )</span>     <span class="term-hl">Вузол</span>     : Zenith-Node-01 (Tokyo Edge)
-  <span class="term-violet">&gt; ^ &lt;</span>      <span class="term-hl">Ядро</span>      : 6.10.11-zenith-rt
-             <span class="term-hl">Аптайм</span>    : 99.98% (Zero Downtime)
-             <span class="term-hl">Пакети</span>    : 70+ відкритих репозиторіїв (txltedxgod)
-             <span class="term-hl">Shell</span>     : zsh 5.9 (monochrome-minimal)
-             <span class="term-hl">Термінал</span>  : WebAssembly / DOM
-             <span class="term-hl">Telegram</span>  : <a href="https://t.me/seocry" target="_blank" class="term-hl">@seocry</a>`,
-    contact: `Прямі контакти:
-• Telegram : <a href="https://t.me/seocry" target="_blank" class="term-hl">https://t.me/seocry</a> (@seocry)
-• Email    : <a href="mailto:seidoutakidzava@gmail.com" class="term-hl">seidoutakidzava@gmail.com</a>
-<span class="term-green">[Скопійовано @seocry у буфер обміну]</span>`,
-    uptime: `<span class="term-green">UP 243 дні, 14:22</span> | Навантаження: 0.12, 0.08, 0.05 | Піковий QPS: 152,400 req/s | Пам'ять RSS: 18.4 MB`,
-    sudo: `<span class="term-violet">[ЗАХИСТ АКТИВОВАНИЙ]</span> Гарна спроба. Пісочниця ядра надійно ізольована. Root доступ заблоковано.`
-  }
-};
-
-function escapeTermHtml(str) {
-  return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-}
-
-function execTermCmd(raw) {
-  const trimmed = raw.trim();
-  if (!trimmed) return;
-
-  cmdHistory.push(trimmed);
-  historyIndex = cmdHistory.length;
-
-  const args = trimmed.toLowerCase().split(/\s+/);
-  const cmd = args[0];
-  const langKey = currentLang === 'uk' ? 'uk' : 'en';
-  const data = termData[langKey] || termData.en;
-
-  if (cmd === 'clear') {
-    termBody.innerHTML = `<div class="terminal-output">${data.welcome}</div>`;
-    return;
-  }
-
-  let outputHtml = '';
-
-  if (cmd === 'contact') {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText('@seocry').catch(() => {});
-    }
-    outputHtml = data.contact;
-  } else if (cmd === 'help') {
-    outputHtml = data.help;
-  } else if (cmd === 'whoami') {
-    outputHtml = data.whoami;
-  } else if (cmd === 'benchmarks' || cmd === 'benchmark') {
-    outputHtml = data.benchmarks;
-  } else if (cmd === 'skills' || cmd === 'stack') {
-    outputHtml = data.skills;
-  } else if (cmd === 'projects' || cmd === 'repos') {
-    outputHtml = data.projects;
-  } else if (cmd === 'neofetch' || cmd === 'sysinfo') {
-    outputHtml = data.neofetch;
-  } else if (cmd === 'uptime') {
-    outputHtml = data.uptime;
-  } else if (cmd === 'sudo' || trimmed.includes('rm -rf')) {
-    outputHtml = data.sudo;
-  } else {
-    outputHtml = `<span class="term-dim">zsh: command not found: ${escapeTermHtml(trimmed)}. Type <span class="term-hl">help</span> for available commands.</span>`;
-  }
-
-  const row = document.createElement('div');
-  row.className = 'terminal-output';
-  row.innerHTML = `<div class="term-history-cmd"><span class="term-prompt-tag">txltedxgod@zenith:~$</span> <span class="term-cmd-text">${escapeTermHtml(trimmed)}</span></div><div class="term-history-out">${outputHtml}</div>`;
-  termBody.appendChild(row);
-  termBody.scrollTop = termBody.scrollHeight;
-}
-
-if (termForm) {
-  termForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    if (termInput) {
-      execTermCmd(termInput.value);
-      termInput.value = '';
-    }
-  });
-}
-
-if (termInput) {
-  termInput.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowUp') {
-      if (cmdHistory.length > 0 && historyIndex > 0) {
-        historyIndex--;
-        termInput.value = cmdHistory[historyIndex];
-      }
-      e.preventDefault();
-    } else if (e.key === 'ArrowDown') {
-      if (historyIndex < cmdHistory.length - 1) {
-        historyIndex++;
-        termInput.value = cmdHistory[historyIndex];
-      } else {
-        historyIndex = cmdHistory.length;
-        termInput.value = '';
-      }
-      e.preventDefault();
-    }
-  });
-}
-
-termPills.forEach(pill => {
-  pill.addEventListener('click', () => {
-    const cmd = pill.dataset.cmd;
-    if (cmd) {
-      execTermCmd(cmd);
-      if (termInput) termInput.focus();
-    }
-  });
-});
-
-// Init
-setLang(currentLang);
+document.querySelectorAll(".section-head,.project,.footer-grid").forEach(node=>sections.observe(node));
 </script>
-
 </body>
 </html>

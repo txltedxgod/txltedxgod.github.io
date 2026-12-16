@@ -21,7 +21,7 @@ test('required static assets exist in docs/ and root', () => {
     assert.ok(fs.existsSync(full), `Missing static asset: ${rel}`);
     assert.ok(fs.statSync(full).size > 0, `Static asset is empty: ${rel}`);
   }
-  assert.match(docsHtml, /<meta\s+property="og:image"\s+content="https:\/\/txltedxgod\.github\.io\/og\.png"\s*\/?>/);
+  assert.match(docsHtml, /<meta\s+property="og:image"\s+content="https:\/\/prosefy\.me\/og\.png"\s*\/?>/);
   assert.match(docsHtml, /<link\s+rel="icon"[^>]+href="favicon\.svg"\s*\/?>/);
 });
 
@@ -33,8 +33,10 @@ test('all static SVG <use> icon references resolve to defined symbols', () => {
     const targetId = match[1];
     assert.ok(symbolIds.has(targetId), `Missing SVG <symbol id="${targetId}">`);
   }
-  assert.ok(symbolIds.has('icon-sun'));
-  assert.ok(symbolIds.has('icon-moon'));
+  assert.ok(symbolIds.has('icon-down'));
+  assert.ok(symbolIds.has('icon-out'));
+  assert.ok(symbolIds.has('icon-back'));
+  assert.ok(symbolIds.has('icon-forward'));
 });
 
 test('inline JavaScript parses cleanly and i18n dictionaries share matching keys', () => {
@@ -47,12 +49,19 @@ test('inline JavaScript parses cleanly and i18n dictionaries share matching keys
 
   // Evaluate dict definition in isolation to verify translation key parity
   const mainScript = scripts[scripts.length - 1];
-  const dictMatch = mainScript.match(/const dict = (\{[\s\S]*?\n\});/);
+  const dictMatch = mainScript.match(/const copy = (\{[\s\S]*?\n\});/);
   assert.ok(dictMatch, 'Could not locate i18n dict object in script');
 
   const box = {};
   vm.runInNewContext(`result = (${dictMatch[1]});`, box);
   const enKeys = Object.keys(box.result.en).sort();
+  assert.deepEqual(Object.keys(box.result.ru).sort(), enKeys);
   const ukKeys = Object.keys(box.result.uk).sort();
   assert.deepEqual(ukKeys, enKeys, 'English and Ukrainian i18n keys should match');
+});
+
+test('canonical origin matches the Pages domain', () => {
+  const domain = fs.readFileSync(path.join(ROOT, 'docs', 'CNAME'), 'utf8').trim();
+  assert.equal(domain, 'prosefy.me');
+  assert.ok(docsHtml.includes('<link rel="canonical" href="https://' + domain + '/">'));
 });
