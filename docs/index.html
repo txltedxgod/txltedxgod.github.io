@@ -10,13 +10,13 @@
 <meta property="og:title" content="txltedxgod · Software &amp; systems engineer">
 <meta property="og:type" content="website">
 <meta property="og:description" content="Selected projects in backend infrastructure, applied AI, and Telegram apps.">
-<meta property="og:image" content="https://prosefy.me/og.png?v=8939aa29b4">
+<meta property="og:image" content="https://prosefy.me/og.png?v=e87607e2b1">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="txltedxgod — Software in motion. Backend, applied AI and Telegram.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://prosefy.me/og.png?v=8939aa29b4">
+<meta name="twitter:image" content="https://prosefy.me/og.png?v=e87607e2b1">
 <meta name="theme-color" content="#fafafa">
 <link rel="canonical" href="https://prosefy.me/">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" media="print" onload="this.media='all'">
@@ -35,8 +35,8 @@ button,summary{cursor:pointer}
 .skip:focus{translate:0}
 header{border-bottom:1px solid var(--line)}
 .bar{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:1.25rem}
-.wordmark{font:700 1.15rem var(--display);text-decoration:none;display:flex;align-items:center;gap:.65rem;white-space:nowrap}
-.mark{width:1.25rem;height:1.25rem;background:var(--accent);rotate:-14deg;border-radius:4px 10px 5px 8px;box-shadow:.22rem .2rem 0 #a0a0a0}
+.wordmark{font:700 1.5625rem/1.2 var(--display);letter-spacing:-.055em;text-decoration:none;white-space:nowrap;display:inline-block;padding-block:8px;text-shadow:0 1px 0 #0002,0 3px 5px #0000000d}
+.wordmark span{color:#888;text-shadow:none}
 header{position:relative;z-index:3}
 .nav{display:flex;align-items:center;gap:1rem}
 .nav-links{position:relative;display:flex;isolation:isolate}
@@ -53,7 +53,7 @@ header{position:relative;z-index:3}
 #language-list button[aria-pressed=true]::after{content:"";width:6px;height:11px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg)}
 #language-list button:focus-visible{background:#eee;outline-offset:-2px}
 @media(max-width:520px){.nav a{--pad:.5rem;padding-inline:.5rem}#language{width:58px;gap:7px}}
-@media(max-width:395px){.bar .nav{gap:4px}.bar .nav a{--pad:6px;padding-inline:6px}.bar .wordmark{gap:6px;font-size:.9rem}}
+@media(max-width:395px){.bar .nav{gap:4px}.bar .nav a{--pad:6px;padding-inline:6px}.bar .wordmark{font-size:clamp(1rem,5vw,1.22rem)}}
 .hero{min-height:clamp(540px,72vh,770px);display:grid;grid-template-columns:1fr .95fr;align-items:center;gap:clamp(28px,5vw,82px);padding-block:clamp(48px,8vw,95px)}
 .hero-copy{position:relative;z-index:1;min-width:0}
 .role{font-size:clamp(.76rem,1.1vw,.94rem);color:var(--accent);margin:0 0 1.2rem;font-weight:800}
@@ -142,14 +142,13 @@ h2{font-size:clamp(2.7rem,6.2vw,5.8rem)}
 .nav a::after{inset-inline:var(--pad,1rem)}
 .text-link::after,#open-case::after{right:calc(18px + .65rem)}
 .arrow{transition:transform .36s var(--ease)}
-.primary,.carousel-nav button,.expand,.project summary,#language,.mark{
+.primary,.carousel-nav button,.expand,.project summary,#language{
  transition:background-color .32s var(--ease),color .32s var(--ease),border-color .32s var(--ease),box-shadow .32s var(--ease)
 }
 .project[open] .expand{background:#191919;color:white;border-color:#191919}
 @media(hover:hover) and (pointer:fine){
  .nav a:hover::after,.text-link:hover::after,#open-case:hover::after{transform:scaleX(1);transform-origin:left}
  .primary:hover{background:#343434;box-shadow:inset 0 0 0 1px #ffffff18}
- .wordmark:hover .mark{box-shadow:.12rem .11rem 0 #888}
  .carousel-nav button:hover,#language[aria-expanded=false]:hover{background:#f0f0f0;border-color:#bbb}
  #previous-card:hover .arrow{transform:translateX(-2px)}
  #next-card:hover .arrow{transform:translateX(2px)}
@@ -173,8 +172,14 @@ footer{background:#f0f0f0;border-top:1px solid var(--line);padding-block:clamp(2
 .footer-grid p{margin-top:.65rem;color:var(--muted)}
 .footer-grid .actions{margin:0}
 @media(max-width:850px){.hero{grid-template-columns:1fr;min-height:0;gap:2.1rem}.visual{max-width:680px;width:100%}.hero-copy h1{max-width:12ch}}
-@media(max-width:520px){.bar{min-height:65px;flex-wrap:wrap;gap:.35rem .8rem;padding:.65rem 0}.nav{gap:.7rem}.nav a{font-size:.78rem}.wordmark{font-size:1rem}.mark{width:1rem;height:1rem}.hero{padding-block:2.5rem 3.2rem}.section-head{align-items:start;flex-direction:column;gap:.35rem}.project summary{grid-template-columns:1fr 2rem;gap:.2rem .65rem}.category{grid-row:2}.expand{grid-column:2;grid-row:1 / 3}.project-body{grid-template-columns:1fr}.visual{min-height:335px}}
+@media(max-width:520px){.bar{min-height:65px;flex-wrap:wrap;gap:.35rem .8rem;padding:.65rem 0}.nav{gap:.7rem}.nav a{font-size:.78rem}.wordmark{font-size:1.3rem}.hero{padding-block:2.5rem 3.2rem}.section-head{align-items:start;flex-direction:column;gap:.35rem}.project summary{grid-template-columns:1fr 2rem;gap:.2rem .65rem}.category{grid-row:2}.expand{grid-column:2;grid-row:1 / 3}.project-body{grid-template-columns:1fr}.visual{min-height:335px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:350px){
+ .bar.wrap{width:calc(100% - 24px);column-gap:4px}
+ .bar .nav a{--pad:4px;padding-inline:4px}
+ .bar #language{width:52px;gap:6px}
+ .bar .wordmark{text-shadow:0 1px 1px #0001}
+}
 </style>
 </head>
 <body>
@@ -182,7 +187,7 @@ footer{background:#f0f0f0;border-top:1px solid var(--line);padding-block:clamp(2
 <div class="opening" hidden aria-hidden="true"><strong></strong></div>
 <a class="skip" href="#main" data-text="skip"></a>
 <header><div class="wrap bar">
-<a class="wordmark" href="#main"><span class="mark" aria-hidden="true"></span>txltedxgod</a>
+<a class="wordmark" href="#main">txltedxgod<span aria-hidden="true">.</span></a>
 <nav class="nav" data-aria="nav">
 <div class="nav-links"><a href="#projects" data-text="work"></a>
 <a href="#contact" data-text="contact"></a>
