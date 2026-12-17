@@ -531,6 +531,25 @@ footer{padding-block:clamp(60px,8vw,130px)}
 #board-play{position:absolute;right:4%;top:3%;z-index:4;font-size:.78rem;background:white;color:#222;border:0;border-bottom:1px solid #aaa;padding:5px 3px}
 .sheet.manual .cursor{opacity:0;transition:opacity .28s}
 @media(max-width:550px){.cursor{font-size:.6rem;padding:.1em .45em}}
+
+/* Contact links stay grouped while space is limited. */
+.footer-grid{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:clamp(1.25rem,4vw,3rem);align-items:end}
+.footer-grid p{max-width:38ch;text-wrap:pretty}
+.footer-grid .contact-actions{display:grid;grid-template-columns:max-content max-content max-content;gap:.45rem;align-items:stretch}
+.contact-actions a{display:flex;align-items:center;justify-content:space-between;gap:.55rem;min-height:44px;min-width:0;margin:0;padding:.58rem .85rem}
+.contact-actions .text-link{background:#fafafa;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none}
+.contact-actions .text-link:hover{background:#fff;border-color:#aaa}
+.contact-actions .arrow{flex:none}
+@media(max-width:850px){
+ .footer-grid{grid-template-columns:minmax(0,1fr);align-items:start}
+ .footer-grid .contact-actions{justify-self:start}
+}
+@media(max-width:500px){
+ .footer-grid .contact-actions{width:min(100%,360px);grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+ .contact-actions .primary{grid-column:1/-1}
+ .contact-actions .text-link{justify-content:space-between}
+}
+
 </style>
 </head>
 <body>
@@ -600,7 +619,7 @@ footer{padding-block:clamp(60px,8vw,130px)}
 <button class="more" id="more"></button>
 </section>
 </main>
-<footer id="contact"><div class="wrap footer-grid"><div><h2 data-text="contactTitle"></h2><p data-text="contactIntro"></p></div><div class="actions"><a class="primary" href="mailto:dev@prosefy.me">dev@prosefy.me <svg class="arrow out" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a><a class="text-link" href="https://t.me/seocry">Telegram <svg class="arrow out" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a><a class="text-link" href="https://github.com/txltedxgod">GitHub <svg class="arrow out" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a></div></div></footer>
+<footer id="contact"><div class="wrap footer-grid"><div><h2 data-text="contactTitle"></h2><p data-text="contactIntro"></p></div><div class="actions contact-actions"><a class="primary" href="mailto:dev@prosefy.me">dev@prosefy.me <svg class="arrow out" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a><a class="text-link" href="https://t.me/seocry">Telegram <svg class="arrow out" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a><a class="text-link" href="https://github.com/txltedxgod">GitHub <svg class="arrow out" aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a></div></div></footer>
 <script>
 const copy = {
  en: {skip:"Skip to content",nav:"Main navigation",work:"Projects",contact:"Contact",role:"Software & systems engineer",headlineFirst:"Software",headlineLast:"in motion.",intro:"I build backend infrastructure, AI retrieval systems and apps for Telegram.",see:"Explore projects",diagram:"Architecture preview",modes:"Choose an architecture",previous:"Previous card",next:"Next card",details:"View project",selected:"Selected projects",workIntro:"Open a project to see what it does and how it works.",all:"All repositories",contactTitle:"Get in touch",contactIntro:"For questions about my work and open-source projects.",repository:"View source",backend:"Infrastructure",ai:"Applied AI",apps:"Telegram"},
@@ -1469,7 +1488,7 @@ for(const note of notes){
 const opening=document.querySelector(".opening");
 const effects=new Set();
 const easeOut="cubic-bezier(.18,.8,.22,1)";
-function reveal(node,from,delay,duration=740) {
+function reveal(node,from,delay,duration=570) {
  const effect=node.animate([from,{opacity:1,transform:"none",...(from.clipPath ? {clipPath:"inset(-20% -20%)"} : {})}],
   {duration,delay,easing:easeOut,fill:"backwards"});
  effects.add(effect);
@@ -1484,25 +1503,29 @@ function startEntrance(){
  opening.hidden=false;
  traffic.removeAttribute("data-running");
  if(document.hidden){pendingEntrance=true;return;}
- fallback=setTimeout(finishEntrance,3100);
- const quiet=preference.matches;
+ fallback=setTimeout(()=>{finishEntrance();playDemo();},1700);
+ if(preference.matches || location.hash){
+  finishEntrance();
+  playDemo();
+  return;
+ }
  const title=opening.querySelector("strong");
  const welcome={en:"Welcome",uk:"Вітаю"}[language];
  title.replaceChildren(...Array.from(welcome,letter=>element("span",letter)));
  Array.from(title.children).forEach((letter,i)=>{
-  reveal(letter,{opacity:0,transform:quiet?"none":"translateY(.32em)"},90+i*72,780);
+  reveal(letter,{opacity:0,transform:"translateY(.2em)"},i*33,420);
  });
- title.animate([{opacity:1,transform:"none"},{opacity:0,transform:quiet?"none":"translateY(-14px)"}],
-  {delay:1510,duration:650,fill:"forwards",easing:"cubic-bezier(.45,0,.4,1)"});
+ title.animate([{opacity:1,transform:"none"},{opacity:0,transform:"translateY(-6px)"}],
+  {delay:620,duration:280,fill:"forwards",easing:"cubic-bezier(.45,0,.4,1)"});
  const exit=opening.animate([{opacity:1},{opacity:0}],
-  {delay:1860,duration:640,easing:"ease-in-out",fill:"forwards"});
+  {delay:725,duration:365,easing:"ease-in-out",fill:"forwards"});
  exit.onfinish=()=>{opening.hidden=true;clearTimeout(fallback);playDemo();};
- const rise={opacity:0,transform:quiet?"none":"translateY(22px)"};
- reveal(document.querySelector(".bar"),rise,1910);
- reveal(document.querySelector(".role"),rise,1990);
- document.querySelectorAll("h1 span").forEach((line,i)=>reveal(line,rise,2040+i*120,930));
- reveal(document.querySelector(".intro"),rise,2270);
- reveal(document.querySelector(".hero .actions"),rise,2380);
+ const rise={opacity:0,transform:"translateY(8px)"};
+ reveal(document.querySelector(".bar"),rise,800);
+ reveal(document.querySelector(".role"),rise,850);
+ document.querySelectorAll("h1 span").forEach((line,i)=>reveal(line,rise,900+i*56,570));
+ reveal(document.querySelector(".intro"),rise,965);
+ reveal(document.querySelector(".hero .actions"),rise,1000);
 }
 function finishEntrance(){
  pendingEntrance=false;
@@ -1602,8 +1625,9 @@ function inFrame(block){
 }
 function enterBlock(block,delay=0,repeat=false){
  const state=blocks.get(block);
- if(!state || !inFrame(block))return;
+ if(!state || !inFrame(block) || (state.hasEntered && !repeat))return;
  state.inside=true;
+ state.hasEntered=true;
  const quiet=preference.matches;
  const row=block.matches(".project");
  const parts=block.querySelectorAll(state.selector);
@@ -1612,11 +1636,11 @@ function enterBlock(block,delay=0,repeat=false){
   const start=prior?.playState==="running"?Number(getComputedStyle(node).opacity):null;
   prior?.cancel();
   if(node.matches(":focus-visible")||node.querySelector(":focus-visible"))return;
-  const offset=direction*(row?12:19);
+  const offset=direction*(row?5:9);
   const from={opacity:start===null?(repeat ? .42 : 0):start};
   if(!quiet)from.transform="translateY("+offset+"px)";
-  const stagger=block.id==="tools"?36:86;
-  const effect=reveal(node,from,delay+Math.min(i,5)*stagger,quiet?620:row?720:880);
+  const stagger=block.id==="tools"?22:36;
+  const effect=reveal(node,from,delay+Math.min(i,5)*stagger,quiet?160:row?320:570);
   effect.id="section-entry";
   entrances.set(node,effect);
  });
@@ -1624,7 +1648,7 @@ function enterBlock(block,delay=0,repeat=false){
 function animateResults(){
  let count=0;
  for(const row of projectList.children){
-  if(!row.hidden && inFrame(row))enterBlock(row,Math.min(count++,5)*53,true);
+  if(!row.hidden && inFrame(row))enterBlock(row,Math.min(count++,5)*24,true);
  }
 }
 let destination=null,finishTimer=0;
@@ -1647,7 +1671,7 @@ function moveToSection(target,link,keyboard){
  const end=Math.max(0,Math.min(start+target.getBoundingClientRect().top-inset-margin,
    document.documentElement.scrollHeight-innerHeight));
  const delta=end-start;
- const duration=Math.min(1220,510+Math.sqrt(Math.abs(delta))*11);
+ const duration=Math.min(850,260+Math.sqrt(Math.abs(delta))*7);
  const route={frame:0,finish:performance.now()+duration};
  travel=route;
  function finish(){
@@ -1668,16 +1692,8 @@ function moveToSection(target,link,keyboard){
  }
  direction=Math.sign(delta);
  if(preference.matches){
-  const layers=[document.querySelector("main"),document.querySelector("footer")];
-  const frames=[{opacity:1},{opacity:.12}];
-  route.fades=layers.map(layer=>layer.animate(frames,{duration:155,easing:"ease-in",fill:"forwards"}));
-  route.fades[0].onfinish=()=>{
-   if(travel!==route)return;
-   for(const fade of route.fades)fade.cancel();
-   window.scrollTo({top:end,behavior:"instant"});
-   for(const layer of layers)layer.animate([...frames].reverse(),{duration:285,easing:"ease-out"});
-   finish();
-  };
+  window.scrollTo({top:end,behavior:"instant"});
+  finish();
   return;
  }
  const started=performance.now();
@@ -1707,7 +1723,7 @@ function arrive(){
  for(const block of blocks.keys()){
   if(target.contains(block)&&inFrame(block)){
    const state=blocks.get(block);
-   if(!state.enteredOnRoute)enterBlock(block,Math.min(count,5)*68,true);
+   if(!state.enteredOnRoute)enterBlock(block,Math.min(count,5)*33);
    count++;
   }
  }
@@ -1754,7 +1770,7 @@ const sections=new IntersectionObserver(entries=>{
   state.inside=true;
   if(!opening.hidden&&block.matches(".hero"))continue;
   if(travel&&!destination.contains(block))continue;
-  let delay=opening.hidden?0:2070;
+  let delay=opening.hidden?0:790;
   if(destination?.contains(block)){
    state.enteredOnRoute=true;
    // Let the last part of a long smooth scroll overlap the entrance.
@@ -1762,12 +1778,12 @@ const sections=new IntersectionObserver(entries=>{
      document.documentElement.scrollHeight-innerHeight-scrollY));
    if(opening.hidden&&!preference.matches)delay=travel?Math.max(0,travel.finish-performance.now()-385):Math.min(320,remaining*.52);
   }
-  enterBlock(block,delay+Math.min(count++,4)*65);
+  enterBlock(block,delay+Math.min(count++,4)*34);
  }
 },{threshold:[0,.08]});
 for(const [query,selector] of groups){
  for(const block of document.querySelectorAll(query)){
-  blocks.set(block,{selector,inside:false,enteredOnRoute:false});
+  blocks.set(block,{selector,inside:false,hasEntered:false,enteredOnRoute:false});
   sections.observe(block);
  }
 }
