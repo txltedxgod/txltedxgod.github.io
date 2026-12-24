@@ -352,10 +352,10 @@ h2{font-size:clamp(2.7rem,6.2vw,5.8rem)}
 }
 
 
-.opening{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:#fff;color:#111;overflow:hidden}
+.opening{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:#fff;color:#111;overflow:hidden;will-change:opacity}
 .opening[hidden]{display:none}
 
-.opening strong{font:700 clamp(3rem,9vw,8rem)/1.24 var(--display);letter-spacing:-.07em;padding-right:.07em}
+.opening strong{font:700 clamp(3rem,9vw,8rem)/1.24 var(--display);letter-spacing:-.07em;padding-right:.07em;will-change:transform,opacity}
 .opening span{display:inline-block}
 
 :root{--ease:cubic-bezier(.22,1,.36,1)}
@@ -1540,7 +1540,7 @@ function startEntrance(){
  opening.hidden=false;
  traffic.removeAttribute("data-running");
  if(document.hidden){pendingEntrance=true;return;}
- fallback=setTimeout(()=>{finishEntrance();playDemo();},1200);
+ fallback=setTimeout(()=>{finishEntrance();playDemo();},1750);
  if(preference.matches || location.hash){
   finishEntrance();
   playDemo();
@@ -1550,19 +1550,19 @@ function startEntrance(){
  const welcome={en:"Welcome",uk:"Вітаю"}[language];
  title.replaceChildren(...Array.from(welcome,letter=>element("span",letter)));
  Array.from(title.children).forEach((letter,i)=>{
-  reveal(letter,{opacity:0,transform:"translate3d(0,.16em,0)"},i*24,340);
+  reveal(letter,{opacity:0,transform:"translate3d(0,.12em,0)"},i*22,420);
  });
- title.animate([{opacity:1,transform:"translate3d(0,0,0)"},{opacity:0,transform:"translate3d(0,-6px,0)"}],
-  {delay:420,duration:220,fill:"forwards",easing:"cubic-bezier(.4,0,.2,1)"});
+ title.animate([{opacity:1,transform:"translate3d(0,0,0)"},{opacity:0,transform:"translate3d(0,-5px,0)"}],
+  {delay:660,duration:320,fill:"forwards",easing:"cubic-bezier(.4,0,.2,1)"});
  const exit=opening.animate([{opacity:1},{opacity:0}],
-  {delay:470,duration:290,easing:"cubic-bezier(.16,1,.3,1)",fill:"forwards"});
+  {delay:760,duration:420,easing:easeOut,fill:"forwards"});
  exit.onfinish=()=>{opening.hidden=true;clearTimeout(fallback);playDemo();};
- const rise={opacity:0,transform:"translate3d(0,8px,0)"};
- reveal(document.querySelector(".bar"),rise,480,440);
- reveal(document.querySelector(".role"),rise,520,440);
- document.querySelectorAll("h1 span").forEach((line,i)=>reveal(line,rise,555+i*48,500));
- reveal(document.querySelector(".intro"),rise,610,480);
- reveal(document.querySelector(".hero .actions"),rise,645,480);
+ const rise={opacity:0,transform:"translate3d(0,6px,0)"};
+ reveal(document.querySelector(".bar"),rise,740,600);
+ reveal(document.querySelector(".role"),rise,790,620);
+ document.querySelectorAll("h1 span").forEach((line,i)=>reveal(line,rise,830+i*52,650));
+ reveal(document.querySelector(".intro"),rise,895,620);
+ reveal(document.querySelector(".hero .actions"),rise,935,620);
 }
 function finishEntrance(){
  pendingEntrance=false;
