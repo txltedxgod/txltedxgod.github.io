@@ -461,7 +461,20 @@ button:where(:hover,:focus-visible){background-color:#ececec}
 .glyph{width:105px;margin-left:-13px;margin-bottom:18px}
 .glyph svg{width:100%;display:block}
 .builds p{margin-top:12px}
-.tools{margin-bottom:25px}
+.tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:25px}
+.filter-row{display:flex;align-items:center;gap:8px;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 0}
+.filter-row::-webkit-scrollbar{display:none}
+.filter-row button{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:38px;min-width:54px;padding:0 16px;border:1px solid #d8d8d8;border-radius:999px;background:#fff;color:#3a3a3a;font-size:.84rem;font-weight:700;white-space:nowrap;transition:background-color .28s var(--ease),color .28s var(--ease),border-color .28s var(--ease)}
+.filter-row button:hover{background:#f3f3f3;border-color:#bdbdbd}
+.filter-row button[aria-pressed=true]{background:#171717;border-color:#171717;color:#fff}
+.tools .tech-box{flex:none;margin-left:auto}
+#tech{display:flex;align-items:center;justify-content:space-between;gap:22px;border:1px solid #d8d8d8;border-radius:999px;padding:0 18px;min-height:38px;background:#fff;min-width:158px;font-weight:600;font-size:.84rem;transition:border-color .28s var(--ease),background-color .28s var(--ease)}
+@media(max-width:760px){
+ .tools{flex-direction:column;align-items:stretch;gap:12px}
+ .filter-row{gap:8px}
+ .tools .tech-box{margin:0}
+ #tech{width:100%;min-height:42px}
+}
 
 .more{margin:30px auto 0;border-color:#ccc;display:block;padding:.85rem 1.55rem}
 footer{padding-block:clamp(60px,8vw,130px)}
@@ -471,7 +484,7 @@ footer{padding-block:clamp(60px,8vw,130px)}
  h1{font-size:clamp(3.75rem,15.2vw,6.6rem)}
  .bio,.builds{display:flex;flex-direction:column;gap:28px}.eyebrow{padding:0}
  .section-head{flex-direction:column;gap:17px}
- .tools{gap:2px}.choices{gap:0}.choices button,.tools button{padding:.68rem .63rem;font-size:.78rem}
+ .choices{gap:0}.choices button{padding:.68rem .63rem;font-size:.78rem}
  .scene{min-height:320px}.sheet{aspect-ratio:1.28}
  .stage{border-radius:18px}.story{padding:25px}.story p{font-size:.94rem;margin-bottom:.6rem}
  .glyph{margin-bottom:8px;width:87px}
@@ -512,7 +525,6 @@ footer{padding-block:clamp(60px,8vw,130px)}
  #choices.moving::before{transition-duration:.22s}
 }
 .tech-box{position:relative;margin-left:auto}
-#tech{display:flex;align-items:center;justify-content:space-between;gap:22px;border:1px solid #ccc;padding:11px 17px;background:#fff;min-width:158px;font-weight:600}
 #tech:hover,#tech[aria-expanded=true]{border-color:#777}
 #tech:after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:translateY(-2px) rotate(45deg);transition:transform .32s var(--ease)}
 #tech[aria-expanded=true]:after{transform:translateY(2px) rotate(225deg)}
@@ -528,7 +540,7 @@ footer{padding-block:clamp(60px,8vw,130px)}
 #tech-options [aria-selected=true]{font-weight:800}
 #tech-options [aria-selected=true]:after{content:"";width:6px;height:11px;border:solid currentColor;border-width:0 1.7px 1.7px 0;transform:rotate(45deg);margin-right:4px}
 .no-match{color:#626262}
-@media(max-width:760px){.tech-box{margin:8px 0 0}}
+@media(max-width:760px){.tech-box{margin:0}}
 
 .hero{display:grid;grid-template-columns:58% minmax(0,1fr);align-items:end;gap:4%;min-height:0;padding-block:clamp(84px,13svh,155px) clamp(86px,14svh,166px)}
 .hero-copy h1{max-width:none;font-size:clamp(4rem,11.1vw,10rem);line-height:.92;letter-spacing:-.055em}
@@ -1350,7 +1362,9 @@ function renderSections(){
  search.setAttribute("aria-label",search.placeholder);
  results.setAttribute("aria-label",w.tech);
  empty.textContent=language==="uk"?"Нічого не знайдено":"No matching technologies";
- tools.replaceChildren(...filters,techBox);applyFilters();
+ const filterRow=element("div","","filter-row");
+ filterRow.append(...filters);
+ tools.replaceChildren(filterRow,techBox);applyFilters();
 }
 const boardEl=find("#board");
 const sheet=find(".sheet");
@@ -1681,7 +1695,7 @@ const groups=[
  [".section-head",":scope > *"],
  [".stage",".stories, #previews"],
  [".builds article",".glyph, h3, p"],
- ["#tools",":scope > button, #tech"],
+ ["#tools",".filter-row > button, #tech"],
  [".project","summary"],
  ["#contact",".footer-grid h2, .footer-grid p, .footer-grid .actions"]
 ];
