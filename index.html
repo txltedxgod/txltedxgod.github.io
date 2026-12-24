@@ -1539,30 +1539,40 @@ function startEntrance(){
  finishEntrance();
  opening.hidden=false;
  traffic.removeAttribute("data-running");
- if(document.hidden){pendingEntrance=true;return;}
- fallback=setTimeout(()=>{finishEntrance();playDemo();},1750);
- if(preference.matches || location.hash){
-  finishEntrance();
-  playDemo();
-  return;
+ function runIntro(){
+  if(document.hidden){pendingEntrance=true;return;}
+  fallback=setTimeout(()=>{finishEntrance();playDemo();},1750);
+  if(preference.matches || location.hash){
+   finishEntrance();
+   playDemo();
+   return;
+  }
+  const title=opening.querySelector("strong");
+  title.textContent={en:"Welcome",uk:"Вітаю"}[language];
+  title.animate(
+   [{opacity:0,transform:"translate3d(0,10px,0)"},{opacity:1,transform:"translate3d(0,0,0)"}],
+   {duration:500,easing:easeOut,fill:"both"}
+  );
+  title.animate(
+   [{opacity:1,transform:"translate3d(0,0,0)"},{opacity:0,transform:"translate3d(0,-6px,0)"}],
+   {delay:620,duration:320,fill:"forwards",easing:"cubic-bezier(.4,0,.2,1)"}
+  );
+  const exit=opening.animate([{opacity:1},{opacity:0}],
+   {delay:700,duration:420,easing:easeOut,fill:"forwards"});
+  exit.onfinish=()=>{opening.hidden=true;clearTimeout(fallback);playDemo();};
+  const rise={opacity:0,transform:"translate3d(0,6px,0)"};
+  reveal(document.querySelector(".bar"),rise,680,580);
+  reveal(document.querySelector(".role"),rise,730,600);
+  document.querySelectorAll("h1 span").forEach((line,i)=>reveal(line,rise,770+i*50,620));
+  reveal(document.querySelector(".intro"),rise,835,600);
+  reveal(document.querySelector(".hero .actions"),rise,875,600);
  }
- const title=opening.querySelector("strong");
- const welcome={en:"Welcome",uk:"Вітаю"}[language];
- title.replaceChildren(...Array.from(welcome,letter=>element("span",letter)));
- Array.from(title.children).forEach((letter,i)=>{
-  reveal(letter,{opacity:0,transform:"translate3d(0,.12em,0)"},i*22,420);
- });
- title.animate([{opacity:1,transform:"translate3d(0,0,0)"},{opacity:0,transform:"translate3d(0,-5px,0)"}],
-  {delay:660,duration:320,fill:"forwards",easing:"cubic-bezier(.4,0,.2,1)"});
- const exit=opening.animate([{opacity:1},{opacity:0}],
-  {delay:760,duration:420,easing:easeOut,fill:"forwards"});
- exit.onfinish=()=>{opening.hidden=true;clearTimeout(fallback);playDemo();};
- const rise={opacity:0,transform:"translate3d(0,6px,0)"};
- reveal(document.querySelector(".bar"),rise,740,600);
- reveal(document.querySelector(".role"),rise,790,620);
- document.querySelectorAll("h1 span").forEach((line,i)=>reveal(line,rise,830+i*52,650));
- reveal(document.querySelector(".intro"),rise,895,620);
- reveal(document.querySelector(".hero .actions"),rise,935,620);
+ let introStarted=false;
+ opening.querySelector("strong").textContent="";
+ const beginOnce=()=>{if(introStarted)return;introStarted=true;requestAnimationFrame(runIntro);};
+ const fontTimer=setTimeout(beginOnce,350);
+ if(document.fonts?.ready){document.fonts.ready.then(()=>{clearTimeout(fontTimer);beginOnce();});}
+ else{clearTimeout(fontTimer);beginOnce();}
 }
 function finishEntrance(){
  pendingEntrance=false;
