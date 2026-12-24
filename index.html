@@ -1541,31 +1541,34 @@ function startEntrance(){
  traffic.removeAttribute("data-running");
  function runIntro(){
   if(document.hidden){pendingEntrance=true;return;}
-  fallback=setTimeout(()=>{finishEntrance();playDemo();},1750);
+  fallback=setTimeout(()=>{finishEntrance();playDemo();},1950);
   if(preference.matches || location.hash){
    finishEntrance();
    playDemo();
    return;
   }
   const title=opening.querySelector("strong");
-  title.textContent={en:"Welcome",uk:"Вітаю"}[language];
-  title.animate(
-   [{opacity:0,transform:"translate3d(0,10px,0)"},{opacity:1,transform:"translate3d(0,0,0)"}],
-   {duration:500,easing:easeOut,fill:"both"}
-  );
+  const welcome={en:"Welcome",uk:"Вітаю"}[language];
+  title.replaceChildren(...Array.from(welcome,letter=>element("span",letter)));
+  Array.from(title.children).forEach((letter,i)=>{
+   letter.animate(
+    [{opacity:0,transform:"translate3d(0,.16em,0)"},{opacity:1,transform:"translate3d(0,0,0)"}],
+    {duration:460,delay:i*26,easing:easeOut,fill:"both"}
+   );
+  });
   title.animate(
    [{opacity:1,transform:"translate3d(0,0,0)"},{opacity:0,transform:"translate3d(0,-6px,0)"}],
-   {delay:620,duration:320,fill:"forwards",easing:"cubic-bezier(.4,0,.2,1)"}
+   {delay:840,duration:320,fill:"forwards",easing:"cubic-bezier(.4,0,.2,1)"}
   );
   const exit=opening.animate([{opacity:1},{opacity:0}],
-   {delay:700,duration:420,easing:easeOut,fill:"forwards"});
+   {delay:920,duration:440,easing:easeOut,fill:"forwards"});
   exit.onfinish=()=>{opening.hidden=true;clearTimeout(fallback);playDemo();};
   const rise={opacity:0,transform:"translate3d(0,6px,0)"};
-  reveal(document.querySelector(".bar"),rise,680,580);
-  reveal(document.querySelector(".role"),rise,730,600);
-  document.querySelectorAll("h1 span").forEach((line,i)=>reveal(line,rise,770+i*50,620));
-  reveal(document.querySelector(".intro"),rise,835,600);
-  reveal(document.querySelector(".hero .actions"),rise,875,600);
+  reveal(document.querySelector(".bar"),rise,900,580);
+  reveal(document.querySelector(".role"),rise,950,600);
+  document.querySelectorAll("h1 span").forEach((line,i)=>reveal(line,rise,990+i*52,620));
+  reveal(document.querySelector(".intro"),rise,1055,600);
+  reveal(document.querySelector(".hero .actions"),rise,1095,600);
  }
  let introStarted=false;
  opening.querySelector("strong").textContent="";
