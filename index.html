@@ -228,11 +228,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 :root{color-scheme:light;--background:#fafafa;--panel:#f2f2f2;--ink:#141414;--muted:#565656;--line:#dadada;--accent:#1d1d1d;--signal:#333;--margin:clamp(20px,5vw,80px);--body:Manrope,system-ui,sans-serif;--display:"Space Grotesk",Manrope,system-ui,sans-serif}
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{overflow-x:clip}
 body{margin:0;background:var(--background);color:var(--ink);font:500 1rem/1.65 var(--body)}
 a{color:inherit;text-underline-offset:.24em}
 button{font:inherit;color:inherit}
 button,summary{cursor:pointer}
+a,button,summary{-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:2px solid var(--signal);outline-offset:5px}
 .wrap{width:min(100% - var(--margin)*2,1320px);margin-inline:auto}
 .skip{position:fixed;top:.75rem;left:1rem;translate:0 -150%;z-index:5;background:var(--ink);color:var(--background);padding:.5rem 1rem}
@@ -244,10 +245,10 @@ header{border-bottom:1px solid var(--line)}
 /* The header keeps its space in the layout while its top edge scrolls away. */
 html{scroll-padding-top:var(--nav-space,84px)}
 header{position:sticky;top:calc(-1 * var(--trim,12px));z-index:30;background:#fafafa;transition:box-shadow .3s,border-color .3s,background-color .3s}
-header .bar{translate:0 var(--center-shift,0px)}
+header .bar{translate:0 var(--center-shift,0px);will-change:translate}
 header.pinned{border-color:#1414141a;box-shadow:0 6px 22px #00000006}
-@supports(backdrop-filter:blur(16px)){
- header.pinned{background:#fafafae8;backdrop-filter:blur(16px)}
+@supports(backdrop-filter:blur(10px)){
+ header.pinned{background:#fafafaf0;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 }
 .skip:focus{z-index:31}
 .nav a[aria-current="location"]::after{transform:scaleX(1);transform-origin:left}
@@ -1283,6 +1284,7 @@ function applyFilters(){
  for(const el of document.querySelectorAll("#tools button[data-field]"))el.setAttribute("aria-pressed",String(el.dataset.field===categoryFilter));
  trigger.textContent=technology||copy[language].tech;
  if(opening.hidden) animateResults();
+ if(typeof menuOffsets!=="undefined"&&menuOffsets.length) queueMicrotask(()=>{if(typeof measureHeader==="function")measureHeader();});
 }
 function resetFilters(){
  categoryFilter="allFilter";technology="";expanded=true;applyFilters();
@@ -1565,19 +1567,28 @@ const menuTargets=Array.from(siteHeader.querySelectorAll(".nav-links a"),link=>{
  const section=document.querySelector(link.hash);
  return {link,anchor:section.querySelector(".section-head")||section};
 });
-let trim=0,navFrame=0;
+let trim=0,navFrame=0,headerHeight=76,scrollHeight=0;
+let menuOffsets=[];
 function refreshHeader(){
  navFrame=0;
  const y=Math.max(0,scrollY);
- const marker=siteHeader.offsetHeight+Math.min(innerHeight*.23,185);
- const bottom=y+innerHeight>=document.documentElement.scrollHeight-2;
+ const marker=y+headerHeight+Math.min(innerHeight*.23,185);
+ const bottom=y+innerHeight>=scrollHeight-2;
  let current=null;
- for(const {link,anchor} of menuTargets){
-  if(anchor.getBoundingClientRect().top<=marker||bottom)current=link;
+ for(const item of menuOffsets){
+  if(item.top<=marker||bottom)current=item.link;
  }
  if(travel&&destination)current=menuTargets.find(item=>item.link.hash==="#"+destination.id)?.link||current;
- siteHeader.style.setProperty("--center-shift",Math.min(y,trim)/2+"px");
- siteHeader.classList.toggle("pinned",y>trim);
+ const shift=Math.min(y,trim)/2+"px";
+ if(siteHeader._lastShift!==shift){
+  siteHeader._lastShift=shift;
+  siteHeader.style.setProperty("--center-shift",shift);
+ }
+ const pinned=y>trim;
+ if(siteHeader._lastPinned!==pinned){
+  siteHeader._lastPinned=pinned;
+  siteHeader.classList.toggle("pinned",pinned);
+ }
  for(const {link} of menuTargets){
   if(current===link)link.setAttribute("aria-current","location");
   else link.removeAttribute("aria-current");
@@ -1588,7 +1599,11 @@ function queueHeader(){
 }
 function measureHeader(){
  trim=Math.max(0,-parseFloat(getComputedStyle(siteHeader).top));
- document.documentElement.style.setProperty("--nav-space",siteHeader.offsetHeight-trim+16+"px");
+ headerHeight=siteHeader.offsetHeight;
+ scrollHeight=document.documentElement.scrollHeight;
+ const sy=scrollY;
+ menuOffsets=menuTargets.map(({link,anchor})=>({link,top:anchor.getBoundingClientRect().top+sy}));
+ document.documentElement.style.setProperty("--nav-space",headerHeight-trim+16+"px");
  queueHeader();
 }
 new ResizeObserver(measureHeader).observe(siteHeader);
